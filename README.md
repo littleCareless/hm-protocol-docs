@@ -2,6 +2,8 @@
 
 # T3113C 车机协议研究 · 公开选编
 
+[DrivePlay v32 目的地、预计到达时间与实车验证缺口](docs/driveplay-v32.md)
+
 [免责声明](DISCLAIMER.md) · [安全与隐私](SECURITY.md) · [贡献说明](CONTRIBUTING.md) · [许可](LICENSE)
 
 记录来自特定车机版本。静态结构、字段枚举或模拟环境中的现象不能证明某辆车实际支持该功能。旧记录及推导可能存在错误。
