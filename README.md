@@ -192,3 +192,7 @@ English summary — Selected notes on the T3113C head unit, with evidence labels
 - [docs/f7_audio/audio_payloads.csv](docs/f7_audio/audio_payloads.csv)
 - [docs/f7_audio/las_table.csv](docs/f7_audio/las_table.csv)
 - [docs/f7_audio/volume_channels.csv](docs/f7_audio/volume_channels.csv)
+
+## 构建离线检索页
+
+在 Git 克隆目录运行 `python3 scripts/build.py`（Python 3.9+，无需安装依赖）。用浏览器打开 `build/index.html`，可按路径或正文筛选已跟踪的 Markdown、CSV 和 JSON 文件。页面按原文展示，保留证据标记，文内 Markdown 链接以文本显示。
