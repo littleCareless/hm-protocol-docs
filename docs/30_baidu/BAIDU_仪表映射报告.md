@@ -16,13 +16,13 @@
 | 属性 | ID | 语义 |
 |---|---|---|
 | `VENDOR_CANTX_CLU_TBT_DISP_TYPE` | 557869057 | 箭头/指令码（MCAN 码，见 `90_tables/mcan_turn_codes.csv`，共 188 个，码值 0..255） |
-| `VENDOR_CANTX_CLU_TBT_SIDE_STREET` | 557869058 | 侧路名 |
+| `VENDOR_CANTX_CLU_TBT_SIDE_STREET` | 557869058 | ⚠️ **f215：不存在写入点**（不在 CarClusterManager 可写集，`checkIfWritable`=false）；类型由 id 位得 INT32，非字符串 |
 | `VENDOR_CANTX_CLU_TBT_DIRECTION` | 557869059 | 方向（取值域未确认） |
 | `VENDOR_CANTX_CLU_TBT_DISTANCE_TURN_OVER_POINT` | 557869060 | 距离整数位 |
-| `VENDOR_CANTX_CLU_TBT_COMBINED_SIDE_STREET` | 557869061 | 组合侧路名 |
+| `VENDOR_CANTX_CLU_TBT_COMBINED_SIDE_STREET` | 557869061 | ⚠️ **f215：不存在写入点**（同 557869058）|
 | `VENDOR_CANTX_CLU_TBT_SCALE` | 557869062 | 单位（0米/1公里/2英里/3英尺/4码/15无效） |
 | `VENDOR_CANTX_CLU_TBT_DISTANCE_TURN_UNDER_POINT` | 557869063 | 距离小数位 |
-| `VENDOR_CANTX_CLU_TBT_BAR_GRAPH` | 557869088 | 条图 |
+| `VENDOR_CANTX_CLU_TBT_BAR_GRAPH` | 557869088 | 条图（⚠️ f215：同样不在 Tx 可写集，从没写过）|
 
 辅助簇（同族，全部 `已确认` 于 `VehicleProperty.java`）：限速 4 件套（`SPEED_LIMIT/_TYPE/_UNIT`、`OVER_SPEED_ALARM`）、测速 3 件套（`SPEED_INFO_TYPE`、`NON_SPEED_TRAP`、`NAVI_CAM_ALERT_STATUS`）、隧道 3 件套、预警区 3 个 + 预警距离 3 件套、以及 `AZIMUTH`/`CURVE_WARNING`/`DISPLAY_TOLLGATE`/`NON_SPEED_TRAP`。
 
@@ -54,3 +54,12 @@
 | 1 | `TBT_DIRECTION` 取值域 | 反推 `updateCompass()` / `CLU_AZIMUTH` |
 | 2 | `BAR_GRAPH` 数值域 | 抓 `0x21406820` 写入值 |
 | 3 | `updateAssistInfo` 5 个参数的语义 | 接口解析该方法全部分支 |
+
+
+---
+
+## ⚠️ f215 复核（2026-12-22）：上一节「写入的属性」清单有 3 项是错的
+
+`boot.vdex` 的 `com.hkmc.cluster.NavigationCluster` 全 30 方法（`boot.dis`）里 **没有** `updateTBTInfo` 等 7 个方法；`CarClusterManager` 的可写集（36 个）里**没有** `557869058` / `557869061` / `557869088`。
+⇒ §2 的 `SIDE_STREET` / `COMBINED_SIDE_STREET` / `BAR_GRAPH` 三行「写入的属性」不成立——**从未有人写，也写不进去**。
+⇒ 其余 5 行（057、059、060、062、063）为真，写在 `updateTurnInfo(III)` 里。详见 `f215_baidu_cluster_verify/百度仪表映射冲突复核_方法清单与SIDE_STREET.md`。

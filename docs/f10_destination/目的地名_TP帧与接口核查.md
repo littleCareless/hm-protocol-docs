@@ -94,6 +94,7 @@
 | 额外显示条件（如 TBT_STATUS） | **未找到**（在 MCU 侧；Android 侧无任何相关判断） |
 
 > 附带发现：属性 `VENDOR_CANTX_CLU_TBT_SIDE_STREET`(557869058) 与 `TBT_COMBINED_SIDE_STREET`(557869061) **声明存在但平台类从不写入**（30 个写属性清单里没有它们）。所以"当前道路名"若能在仪表显示，来源只可能是 TP 通道——这也解释了为什么你发 0xF4 能看到文字。
+> ⚠️ f215 复核追加：这两个属性连写入通道都没有（不在 CarClusterManager 的 Tx 可写集，`checkIfWritable`=false），类型是 INT32 不是字符串 —— 「侧路名」说法整体作废；见 `f215_baidu_cluster_verify/`。
 
 ## Q7 途经点（type 1..3）真实调用点
 
@@ -102,7 +103,7 @@
 - `i` 来自 `updateRouteInfo` 的第一个参数 = **途经点/目的地序号**；
 - 日志映射 `0→Goal, 1→WP1, 2→WP2, 3→WP3, 其它→ERROR`；
 - 缓存列表容量 **8**（`mWptName` 初始化为 8 个空串），与 TP 侧 naviType 0..7 对齐；
-- 发送时机：仅在 `i==0` 且名字变化时重发（`NavigationCluster.java:741-744`，死副本）——**每条改发一次，按 index 顺序逐条发**，不需要连发同一目的地。
+- 发送时机：仅在 `i==0` 且名字变化时重发（`NavigationCluster.java:741-744`，死副本；**平台类同样：wptIdx==0 才进 TP 分支 → 只有主目的地会发，途经点不会**；见 f215）
 
 ## Q8 其它写目的地名的路径
 

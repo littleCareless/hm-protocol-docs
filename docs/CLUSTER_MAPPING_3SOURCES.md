@@ -15,10 +15,10 @@
 | 源 | 通道 A：CAN 属性 `VENDOR_CANTX_CLU_TBT_*`（精细 TBT：箭头码/路名/距离/单位） | 通道 B：TP 报文 `VENDOR_CAN_TP_CMD`（粗粒度状态/文本） |
 |---|---|---|
 | **百度地图**（Mapauto + BaiduAdapterService） | ✅ **完整实现**：`com.hkmc.cluster.NavigationCluster` 写入 8 个属性 + 85 条转向码表 + 距离编码 | ✅ 用 type 12 → `ID_TX_CLU_NAVI(1179)`，发途经点名称 |
-| **CarLife**（HumaxCarlife） | ❌ 无实现（只有常量副本，无码表、无 `setIntProperty` 调用） | ✅ 用 type 2 → `ID_TX_CLU_CARLIFE(1264)`，发字符串 |
+| **CarLife**（HumaxCarlife） | ❌ 无实现（只有常量副本，无码表、无 `setIntProperty` 调用） | type 2 更新音源模式 91，标题被过滤 |
 | **CarPlay** | ❌ 无实现（**宿主 APK 不在发布物中**） | ⚠️ **协议槽位存在**：type 3 → `ID_TX_CLU_CARPLAY(1266)`，回读 `1267`；但**发布物中没有发送方** |
 
-> 一句话：**百度两条都通；CarLife 只走 TP 文本通道；CarPlay 只在协议里预留了槽位，实现随宿主缺失。**
+> 一句话：**百度两条都通；CarLife 仅更新音源状态；CarPlay 只在协议里预留了槽位，实现随宿主缺失。**
 
 ---
 
@@ -29,10 +29,10 @@
 | 属性 | ID | Hex | 语义 |
 |---|---|---|---|
 | `VENDOR_CANTX_CLU_TBT_DISP_TYPE` | 557869057 | `0x21406801` | 仪表箭头/指令码 |
-| `VENDOR_CANTX_CLU_TBT_SIDE_STREET` | 557869058 | `0x21406802` | 侧路名 |
+| `VENDOR_CANTX_CLU_TBT_SIDE_STREET` | 557869058 | `0x21406802` | INT32，**不可写**（f215）|
 | `VENDOR_CANTX_CLU_TBT_DIRECTION` | 557869059 | `0x21406803` | 方向（取值域未确认） |
 | `VENDOR_CANTX_CLU_TBT_DISTANCE_TURN_OVER_POINT` | 557869060 | `0x21406804` | 距离·整数位 |
-| `VENDOR_CANTX_CLU_TBT_COMBINED_SIDE_STREET` | 557869061 | `0x21406805` | 组合侧路名 |
+| `VENDOR_CANTX_CLU_TBT_COMBINED_SIDE_STREET` | 557869061 | `0x21406805` | INT32，**不可写**（f215）|
 | `VENDOR_CANTX_CLU_TBT_SCALE` | 557869062 | `0x21406806` | 距离单位（0米/1公里/2英里/3英尺/4码/15无效） |
 | `VENDOR_CANTX_CLU_TBT_DISTANCE_TURN_UNDER_POINT` | 557869063 | `0x21406807` | 距离·小数位 |
 | `VENDOR_CANTX_CLU_TBT_BAR_GRAPH` | 557869088 | `0x21406820` | 条图/进度 |
@@ -43,7 +43,7 @@
 
 > 公开版省略原文的代码或命令示例。
 
-配套码表：`NavigationClusterTurnType`（Baidu 0..84 → MCAN 8/65/96/147/148/149…，全表见 `baidu2mcan.csv`）。
+配套码表：`NavigationClusterTurnType`（Baidu 0..84 → MCAN 8/65/96/147/148/149…，全表见 `baidu2mcan.csv`）。 环岛类补注（f216）：Baidu 71..77 → 97/99/100/102/104/105/107（MCAN_TURN_ROUNDABOUT_R1..R11），9/10 → 96 无数字。
 状态强制：`2(重算)`→码 10，`3(计算)`→码 9。
 
 **CarLife 与 CarPlay 都没有这套实现**（见 §3、§4 的判据）。
@@ -92,28 +92,28 @@
 | 8 | 免提号 1157 | 20 | 天气 1278 |
 | | | 23 | 喜马拉雅 1247 |
 
-清除报文：普通源发 `{0,0}`；导航（type 12）发 `{0xF4,0,0}`。
+两款应用清主标题使用 `F4 00 00 00`。原厂空串分支见 f218。
 
 ### 2.4 三个源在通道 B 的实际调用（`已确认`）
 
 | 源 | 调用点 | 报文 |
 |---|---|---|
-| 百度 | `NavigationCluster.java:744` | `sendTpMessageToCluster(12, waypointName, index)` — 途经点名称 |
-| CarLife | `CarDataListener.java:556`（经 `CarDataManager`/`CarLifeService:621`） | `sendTpMessageToCluster(2, str)` — 当前媒体字符串 |
+| 百度 | `NavigationCluster.java:744` | `sendTpMessageToCluster(12, waypointName, index)` — 仅 index=0 时发送主目的地 |
+| CarLife | `CarDataListener.java:556`（经 `CarDataManager`/`CarLifeService:621`） | `sendTpMessageToCluster(2, str)` — 音源状态请求，标题被过滤 |
 | CarPlay | **无调用点**（全树扫描：仅常量副本） | — |
 
 ---
 
-## 3. CarLife 为什么判「只走 TP 通道」
+## 3. CarLife 的服务端过滤
 
 | 判据 | 结果 |
 |---|---|
 | 是否有 MCAN 码表 | 无（`MCAN_TURN_*` 在 HumaxCarlife 内 0 处） |
 | 是否有 `setIntProperty(VENDOR_CANTX_CLU_TBT_*)` | 无（唯一 `setIntProperty` 是 557864963 等车身属性） |
-| 是否有 TP 发送 | 有：type 2 → 1264 |
+| 是否有 TP 发送 | type 2 调用存在，标题被服务端过滤 |
 | 导航数据模型 | `CarLifeEngine.onNavNextTurnInfo(updateType, guidingType, roadName, total, remain, turnIconData)` + protobuf `CarlifeNaviNextTurnInfo`（`ROADNAME_FIELD_NUMBER=3`） |
 
-⇒ CarLife 的导航数据**没有落到 CAN TBT 属性**，只把一句字符串送进 TP 通道。
+⇒ CarLife 的导航数据**没有落到 CAN TBT 属性**，服务端只处理音源状态。
 
 ---
 
@@ -138,7 +138,7 @@
 | 粒度 | 逐字段：箭头码、路名、距离整数/小数、单位、条图 | 整条状态：一个 ID + 一段文本 |
 | 仪表侧能力 | 需要仪表支持 `CLU_TBT_*` 属性解析 | 需要仪表支持 TP 报文解析 |
 | 冲突管理 | 无（谁写谁覆盖） | 有：`prevType` 切换时先发 opState 再发新源、并清旧源 |
-| 本固件实现方 | 百度（唯一） | 百度（导航 1179）、CarLife（1264）、媒体类若干 |
+| 本固件实现方 | 百度（唯一） | 百度主目的地（1179），CarLife type 2 标题被过滤 |
 
 仪表显示是"**二选一还是叠加**"取决于仪表固件；主机侧两张表**互不同步**，所以会出现"导航箭头来自 A、当前媒体文本来自 B"的并存现象。`推导`
 

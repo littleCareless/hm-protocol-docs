@@ -1,0 +1,29 @@
+1 0x580000 0 0x49b
+2 0x580000 0 0x49b
+3 0x580000 0 0x49b
+4 0x580000 0 0x49b
+5 0x580000 0 0x49b
+6 0x580000 0 0x49b
+39 mapped rows
+PAL length 0 0x22ce2
+PAL length 1 0x22d2c
+PAL length 4 0x22d2c
+PAL length 256 0x22d2c
+PAL length 494 0x22d2c
+PAL length 495 0x22c5c
+PAL length 512 0x22c5c
+queue match 1179 1
+queue match 1180 0
+VHAL 0 8 0x447316
+VHAL 4 11 0x4472fc
+VHAL 4 13 0x4472fc
+VHAL 4 12 0x384c
+VHAL 256 264 0x384c
+VHAL 495 503 0x384c
+DI 4 0000049b0004 IPC not called
+IPC header 0004030000000a total 17
+DI 256 0000049b0100 IPC not called
+IPC header 00040300000106 total 269
+DI return 0 waiting True
+DI return 1 waiting False
+DI return 4294967295 waiting False

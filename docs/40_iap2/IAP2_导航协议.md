@@ -13,6 +13,7 @@
 | `kIAP2MsgRouteGuidanceManeuverUpdate` | 消息名 |
 | `CMD::START_ROUTE_GUIDANCE_UPDATE` / `CMD::STOP_ROUTE_GUIDANCE_UPDATE` | 内部命令 |
 | `SimfApple::SimfIAP::StartRouteGuidanceUpdates` / `StopRouteGuidanceUpdates` | 订阅开关 |
+| `kIAP2MsgDestinationInformation` | 消息名（f216 新发现：37 个 kIAP2Msg 中唯一的 Destination 类；与 RGD 目的地字段的关系、消息结构和参数编号均为 **UNKNOWN**） |
 
 ## 2. 回调（`已确认`，接口解析 = 空实现）
 

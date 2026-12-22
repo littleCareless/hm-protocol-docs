@@ -43,3 +43,28 @@ Android 只负责把"是否在隧道 + 距离 + 道路等级"发上 CAN。
 | ETA | ❌ 无写入者 | ✅ **在发**（`makeILSignal1E7` + 目的地名 TP） |
 | TBT | ⚠️ 仅在死副本 | ✅ 活（`makeILSignal115/11E/1E5`） |
 | F3 仪表能力 | "只有音源" | ❌ 错：**转向/侧路/目的地名/ETA/隧道/罗盘/摄像头都在**；只有**音乐歌名**被 CSE 守卫关闭 |
+
+
+---
+
+# 5. 二次更正（f215，2026-12-22）：上一篇 §1-§4 的「Mapauto 活的是另一套方法」也写错了
+
+上一篇说 `Mapauto.apk` 的 `NaviClusterUpdater` 调 `updateTBTInfo` 等 7 个「活的方法」，**这半对半错**。
+
+**实测（boot.vdex 的 30 方法全表）**：
+
+- `com.hkmc.cluster.NavigationCluster` 只有 30 个方法：`sendClusterADASParser`, `updateAssistInfo`, `updateCompass`,
+  `updateNaviCamSettingStatus`, `updateRouteInfo`(9参 + 7参), `updateTunnelInfo`, `updateTurnInfo` …
+- **`updateTBTInfo` / `updateTBTSubInfo` / `updateTBTCamDistanceInfo` / `updateTBTTrapInfoNew` / `updateSTD_NAVI_PE_00_Info` /
+  `updateNaviWarnDist` / `updateTPFlexibleDestinationName` 这 7 个一个都不在**。
+- 真正活的是 `Mapauto` 的 HyundaiHUDController：`updateRouteInfo`(9参)、`updateCompass`、`updateTunnelInfo`、
+  `updateTurnInfo`、`updateAssistInfo`、`updateNaviCamSettingStatus`。
+
+| 项 | 更正 |
+|---|---|
+| 「ETA 在发」 | 仍然对，走 `updateRouteInfo`(9参)，不是 `makeILSignal1E7 → updateTBTSubInfo` |
+| 「隧道在发」 | 仍然对，走 `updateTunnelInfo` |
+| 「TBT 活（makeILSignal115/11E/1E5）」 | 只有 `updateTurnInfo` 这一路在跑；1E5 那一路（`updateTBTTrapInfoNew`）不存在 |
+| 「侧路……都在」 | ❌ `TBT_SIDE_STREET`(557869058) / `TBT_COMBINED_SIDE_STREET`(557869061) / `TBT_BAR_GRAPH`(557869088) 不在 `CarClusterManager` 的 Tx 可写集（36 个）→ `checkIfWritable` false，写也发不出去；类型是 INT32 非字符串 |
+
+详见 `f215_baidu_cluster_verify/百度仪表映射冲突复核_方法清单与SIDE_STREET.md`。

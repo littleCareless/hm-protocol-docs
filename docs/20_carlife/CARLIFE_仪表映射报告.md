@@ -3,7 +3,7 @@
 # CarLife · 仪表映射协议报告
 
 组件：`HumaxCarlife.apk`（`com.humaxdigital.carlife` + 内嵌 `com.humaxdigital.automotive.phoneprojection`）
-结论：**导航数据不进 CAN TBT 属性通道**；只走 TP 报文通道（`ID_TX_CLU_CARLIFE=1264`），发一段文本。
+结论：**导航数据不进 CAN TBT 属性通道**；type 2 请求更新音源状态。详见[服务端核查](CARLIFE_仪表推送核查.md)。
 另：它是**发布物中唯一加载 SIMF 投影 SDK 的 APK**（`System.loadLibrary("simfplugin")`）。
 
 ---
@@ -32,17 +32,13 @@
 仅 2 项为 CarLife 独有：`eCL_TURN_KIND_RING_RINGTFRONT`(74)、`eCL_TURN_KIND_RING_TURNBACK`(75)。
 ⇒ 两家的转向语义**同源**（都源自百度导航 SDK 的转向定义），因此**可以共用同一张 MCAN 码表**。
 
-## 3. 唯一的仪表出口：TP 报文
+## 3. 音源状态请求
 
 > 公开版省略原文的代码或命令示例。
 
 调用者：`CarDataManager.sendTpMessageToCluster`、`CarLifeService:621`、`ModeChangeReceiver:33`。
 
-帧格式（`android.extension.car.util.DataParser.CreateFullData`）：
-
-> 公开版省略原文的代码或命令示例。
-
-写入 `VENDOR_CAN_TP_CMD`（byte[]）。
+服务端处理音源模式 91。sendTPTitle 拒绝非导航类型，不能据 1264 常量认定发送了导航文字。
 
 ## 4. 为什么判定「不用 CAN TBT 属性」
 

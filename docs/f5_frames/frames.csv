@@ -1,10 +1,10 @@
 信号,十进制,Hex,生产者API,平台方法,目标通道,载荷类型,已知字段,依据
-TBT主干,277,0x115,makeILSignal115,updateTBTInfo,CLU_TBT属性或STD帧,int[],displayType(65-72/204..),Mapauto NaviClusterManager:358
-TBT子/摄像头距离,286,0x11E,makeILSignal11E,updateTBTCamDistanceInfo,同上,int[],over/under/unit,Mapauto NaviClusterManager:417
-隧道,459,0x1CB,makeILSignal1CB,updateSTD_NAVI_PE_00_Info,STD NAVI PE_00,int[],dist(0→1022)/roadClass/isTunnel,Mapauto NaviClusterManager:431
-测速区间,485,0x1E5,makeILSignal1E5,updateTBTTrapInfoNew,STD帧,对象,摄像头类型/限速,Mapauto NaviClusterManager:446
-ETA剩余,487,0x1E7,makeILSignal1E7,updateTBTSubInfo,STD帧,int[],dist/wHour/wMin/eHour/eMin/is24/isETA,Mapauto NaviClusterManager:532
-目的地名,-,-,makeTPDestinationName,updateTPFlexibleDestinationName,TP文本,string,type0-3+name,Mapauto NaviClusterManager:597
+TBT主干,277,0x115,makeILSignal115,[无此平台方法 f215],CLU_TBT属性或STD帧,int[],displayType(65-72/204..),Mapauto NaviClusterManager:358
+TBT子/摄像头距离,286,0x11E,makeILSignal11E,[无此平台方法 f215],同上,int[],over/under/unit,Mapauto NaviClusterManager:417
+隧道,459,0x1CB,makeILSignal1CB,[无此平台方法 f215],STD NAVI PE_00,int[],dist(0→1022)/roadClass/isTunnel,Mapauto NaviClusterManager:431
+测速区间,485,0x1E5,makeILSignal1E5,[无此平台方法 f215],STD帧,对象,摄像头类型/限速,Mapauto NaviClusterManager:446
+ETA剩余,487,0x1E7,makeILSignal1E7,[无此平台方法 f215],STD帧,int[],dist/wHour/wMin/eHour/eMin/is24/isETA,Mapauto NaviClusterManager:532
+目的地名,-,-,makeTPDestinationName,[无此平台方法 f215],TP文本,string,type0-3+name,Mapauto NaviClusterManager:597
 清空目的地,-,-,makeTPDestinationClear,同上,TP文本,byte[2],{0,0},Mapauto NaviClusterManager:584
 罗盘,-,-,updateCompass,updateCompass,CLU属性,float,7.5度量化,Mapauto NaviClusterManager:604
 STD SEG,202,-,-,sendClusterADASParser,VENDOR_CANTX_ADAS_SEGMENT,byte[],SEG_Offset/RoadClass/SpeedLimit/SpeedLimitType,BaiduAdapterService NavigationCluster:335

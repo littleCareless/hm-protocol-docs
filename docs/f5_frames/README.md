@@ -22,14 +22,16 @@ Mapauto 调用的 `com.hkmc.cluster.NavigationCluster` **不在 Mapauto 的安�
 
 | 信号 | 十进制 / Hex | 生产 API（Mapauto 侧） | 平台方法 | 目标通道 | 载荷 |
 |---|---|---|---|---|---|
-| TBT 主干 | `0x115` / 277 | `makeILSignal115(type[,dir])` | `updateTBTInfo(displayType, ?, dir, ?, scale, ?, ?, ?, ?, ?)` | `VENDOR_CANTX_CLU_TBT_*` 或 STD 帧 | 转向类型 + 距离 + 尺度 |
-| TBT 子信息 / 摄像头距离 | `0x11E` / 286 | `makeILSignal11E(dist)` | `updateTBTCamDistanceInfo(over, under, unit)` | 同上 + `updateTBTSubInfo` | 距离拆分 |
-| **隧道** | `0x1CB` / 459 | `makeILSignal1CB(isTunnel, dist, roadClass)` | `updateSTD_NAVI_PE_00_Info(dist, roadClass, isTunnel, 0)` | STD NAVI `PE_00` | 距离(0→**1022** 哨兵) + 道路等级 + 布尔 |
-| 测速/区间 | `0x1E5` / 485 | `makeILSignal1E5(...)` | `updateTBTTrapInfoNew(NaviTbtTrapInfo, ...)` | 同上 | 摄像头类型 + 限速 |
-| **ETA/剩余** | `0x1E7` / 487 | `makeILSignal1E7(idx, dist, wHour, wMin, eHour, eMin, is24, isETA)` | `updateTBTSubInfo(distFloat, unit, ...)` + 目的地名 | 同上 | 距离 + 时间 + 制式 |
-| 目的地名 | — | `makeTPDestinationName(type, name)` | `updateTPFlexibleDestinationName(DestinationName)` | **TP（文本）** | `type 0 目的地 / 1-3 途经点` + 字符串 |
+| TBT 主干 | `0x115` / 277 | `makeILSignal115(type[,dir])` | ❌ 无 `updateTBTInfo`（f215） | `VENDOR_CANTX_CLU_TBT_*` 或 STD 帧 | 转向类型 + 距离 + 尺度 |
+| TBT 子信息 / 摄像头距离 | `0x11E` / 286 | `makeILSignal11E(dist)` | ❌ 无 `updateTBTCamDistanceInfo`（f215） | 同上 | 距离拆分 |
+| **隧道** | `0x1CB` / 459 | `makeILSignal1CB(isTunnel, dist, roadClass)` | ❌ 无 `updateSTD_NAVI_PE_00_Info`（f215；隧道走 `updateTunnelInfo`） | STD NAVI `PE_00` | 距离(0→**1022** 哨兵) + 道路等级 + 布尔 |
+| 测速/区间 | `0x1E5` / 485 | `makeILSignal1E5(...)` | ❌ 无 `updateTBTTrapInfoNew`（f215） | 同上 | 摄像头类型 + 限速 |
+| **ETA/剩余** | `0x1E7` / 487 | `makeILSignal1E7(idx, dist, wHour, wMin, eHour, eMin, is24, isETA)` | ❌ 无 `updateTBTSubInfo`（f215；ETA 走 `updateRouteInfo` 9 参） | 同上 | 距离 + 时间 + 制式 |
+| 目的地名 | — | `makeTPDestinationName(type, name)` | ❌ 无 `updateTPFlexibleDestinationName`（f215；走 `updateRouteInfo` 内 `sendTpMessageToCluster(12,name,wptIdx)`） | **TP（文本）** | `type 0 目的地 / 1-3 途经点` + 字符串 |
 | 清空目的地 | — | `makeTPDestinationClear()` | 同上（name = `{0,0}`） | TP | 2 字节零 |
 | 罗盘 | — | `updateCompass(f, f2)` | `updateCompass` | CLU 属性 | 7.5° 量化 |
+
+> ⚠️ **f215 更正（CONFIRMED）**：`boot.vdex` 的 `com.hkmc.cluster.NavigationCluster` 全 30 方法实测，**`updateTBTInfo` / `updateTBTSubInfo` / `updateTBTCamDistanceInfo` / `updateTBTTrapInfoNew` / `updateSTD_NAVI_PE_00_Info` / `updateNaviWarnDist` / `updateTPFlexibleDestinationName` 均不存在**；Mapauto 真正调的是 `updateRouteInfo`(9参)/`updateTurnInfo`/`updateTunnelInfo`/`updateCompass`/`updateAssistInfo`/`updateNaviCamSettingStatus`/`sendClusterADASParser`。见 `f215_baidu_cluster_verify/百度仪表映射冲突复核_方法清单与SIDE_STREET.md`。
 
 ## 2. STD NAVI 帧（平台内部 → ADAS 属性）
 
@@ -85,5 +87,5 @@ Mapauto 调用的 `com.hkmc.cluster.NavigationCluster` **不在 Mapauto 的安�
 |---|---|---|
 | 1 | 0x115/0x11E/0x1CB/0x1E5/0x1E7 的字节布局 | 需上车抓包 |
 | 2 | STD 202/203/204/205/207/458 的位域宽度 | 同上 |
-| 3 | `updateTBTSubInfo` 10 个参数的完整语义（只证实了 dist/unit/时间） | 部分 |
+| 3 | ~~`updateTBTSubInfo` 10 个参数的完整语义~~ → 该方法不存在（f215） | 已裁定 |
 | 4 | `PE_00` 是否就是 `CANTX_NAVI_TUNNEL_*` 属性组的另一种编码 | 推测 |
