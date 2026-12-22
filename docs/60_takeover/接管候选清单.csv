@@ -1,0 +1,53 @@
+类别,对象,标识,area,当前状态,接管难度,验证方法,风险
+CLU-写,仪表显示字段,VENDOR_CANTX_CLU_TBT_SIDE_STREET 557869058 0x21406802,0,声明未实现,中（需仪表侧解析）,写后读 0x214068xx 回读/logcat CAN TX,仪表不识别则无效果，不损坏
+CLU-写,仪表显示字段,VENDOR_CANTX_CLU_TBT_COMBINED_SIDE_STREET 557869061 0x21406805,0,声明未实现,中（需仪表侧解析）,写后读 0x214068xx 回读/logcat CAN TX,仪表不识别则无效果，不损坏
+CLU-写,仪表显示字段,VENDOR_CANTX_CLU_TBT_BAR_GRAPH 557869088 0x21406820,0,声明未实现,中（需仪表侧解析）,写后读 0x214068xx 回读/logcat CAN TX,仪表不识别则无效果，不损坏
+CLU-写,仪表显示字段,VENDOR_CANTX_CLU_AZIMUTH,0,声明未实现,中（需仪表侧解析）,写后读 0x214068xx 回读/logcat CAN TX,仪表不识别则无效果，不损坏
+CLU-写,仪表显示字段,VENDOR_CANTX_CLU_DISPLAY_TOLLGATE,0,声明未实现,中（需仪表侧解析）,写后读 0x214068xx 回读/logcat CAN TX,仪表不识别则无效果，不损坏
+CLU-写,仪表显示字段,VENDOR_CANTX_CLU_MUTE,0,声明未实现,中（需仪表侧解析）,写后读 0x214068xx 回读/logcat CAN TX,仪表不识别则无效果，不损坏
+CLU-写,仪表显示字段,VENDOR_CANTX_CLU_VOLUME,0,声明未实现,中（需仪表侧解析）,写后读 0x214068xx 回读/logcat CAN TX,仪表不识别则无效果，不损坏
+CLU-写,隧道空调模式,VENDOR_CANTX_USM_TUNNEL_CLIMATE 557877331,0,声明未实现,中（可能触发空调侧逻辑）,写 1/0 后观察 HVAC 风门与内循环状态,若 MCU 有实现会真实动作，需实车确认
+CLU-读,仪表状态回读,VENDOR_CANRX_CLU_VEHICLE_SPEED,0,有属性无消费者,低（只读）,registerListener 后打印值,只读无风险；可据此做仪表状态联动
+CLU-读,仪表状态回读,VENDOR_CANRX_CLU_VANZ,0,有属性无消费者,低（只读）,registerListener 后打印值,只读无风险；可据此做仪表状态联动
+CLU-读,仪表状态回读,VENDOR_CANRX_CLU_NAVI_ROAD_INFO_DISP_ON,0,有属性无消费者,低（只读）,registerListener 后打印值,只读无风险；可据此做仪表状态联动
+CLU-读,仪表状态回读,VENDOR_CANRX_CLU_ADAS_FEEDBACK_SOUND_VOL,0,有属性无消费者,低（只读）,registerListener 后打印值,只读无风险；可据此做仪表状态联动
+CLU-读,仪表状态回读,VENDOR_CANRX_CLU_SUB_SPEEDOMETER_DISP_ON,0,有属性无消费者,低（只读）,registerListener 后打印值,只读无风险；可据此做仪表状态联动
+REMOTE,远程车控/状态,VENDOR_CANTX_REMOTE_CRANKING_CMD,0,Android 层无消费者（走 TMS）,高（涉及车控安全）,先只读 RX；写操作需 BSP 确认,可能触发真实车控，谨慎
+REMOTE,远程车控/状态,VENDOR_CANTX_REMOTE_DOOR_LOCK,0,Android 层无消费者（走 TMS）,高（涉及车控安全）,先只读 RX；写操作需 BSP 确认,可能触发真实车控，谨慎
+REMOTE,远程车控/状态,VENDOR_CANTX_REMOTE_DOOR_UNLOCK,0,Android 层无消费者（走 TMS）,高（涉及车控安全）,先只读 RX；写操作需 BSP 确认,可能触发真实车控，谨慎
+REMOTE,远程车控/状态,VENDOR_CANTX_REMOTE_PANIC_ALARM,0,Android 层无消费者（走 TMS）,高（涉及车控安全）,先只读 RX；写操作需 BSP 确认,可能触发真实车控，谨慎
+REMOTE,远程车控/状态,VENDOR_CANTX_REMOTE_HAZARD_ON,0,Android 层无消费者（走 TMS）,高（涉及车控安全）,先只读 RX；写操作需 BSP 确认,可能触发真实车控，谨慎
+REMOTE,远程车控/状态,VENDOR_CANTX_REMOTE_HEATING,0,Android 层无消费者（走 TMS）,高（涉及车控安全）,先只读 RX；写操作需 BSP 确认,可能触发真实车控，谨慎
+REMOTE,远程车控/状态,VENDOR_CANTX_REMOTE_PRE_CRANK_REQUEST,0,Android 层无消费者（走 TMS）,高（涉及车控安全）,先只读 RX；写操作需 BSP 确认,可能触发真实车控，谨慎
+REMOTE,远程车控/状态,VENDOR_CANTX_REMOTE_SOC_ALERT_LEVEL,0,Android 层无消费者（走 TMS）,高（涉及车控安全）,先只读 RX；写操作需 BSP 确认,可能触发真实车控，谨慎
+REMOTE,远程车控/状态,VENDOR_CANTX_REMOTE_VEHICLE_STATUS_REQUEST,0,Android 层无消费者（走 TMS）,高（涉及车控安全）,先只读 RX；写操作需 BSP 确认,可能触发真实车控，谨慎
+REMOTE,远程车控/状态,VENDOR_CANTX_REMOTE_SEAT_OPERATE,0,Android 层无消费者（走 TMS）,高（涉及车控安全）,先只读 RX；写操作需 BSP 确认,可能触发真实车控，谨慎
+REMOTE,远程车控/状态,VENDOR_CANRX_REMOTE_ENGINE_RUN_STATE,0,Android 层无消费者（走 TMS）,高（涉及车控安全）,先只读 RX；写操作需 BSP 确认,可能触发真实车控，谨慎
+空设置键,可复用持久化槽位,android.extension.car.ADVANCED_SPLIT_SCREEN_CLIMATE,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.AIR_CLEANING_STATUS,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.BT_CALL_AUDIO,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.BT_CALL_DIAL_TYPE,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.BT_NETWORK_STATUS,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.MAINTENANCE_BASE_TIME,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.NAVI_IS_WIDGET_CAM_RUNNING,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.NAVI_IS_WIDGET_HOME_RUNNING,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.NTP_TIME_STATUS,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.SOUND_VOLUME_BT_AUDIO,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.SOUND_VOLUME_MEDIA,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.SOUND_VOLUME_NAVIGATION,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.SOUND_VOLUME_PHONE,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.SOUND_VOLUME_VR,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.SPLIT_SCREEN_BLUELINK_ENABLED,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.SPLIT_SCREEN_BT_AUDIO_ENABLED,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.SPLIT_SCREEN_BT_PHONE_ENABLED,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.SPLIT_SCREEN_MY_MUSIC_ENABLED,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.SPLIT_SCREEN_MY_VIDEO_ENABLED,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.SPLIT_SCREEN_QQMUSIC_ENABLED,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.SPLIT_SCREEN_RADIO_ENABLED,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.SPLIT_SCREEN_TINGBAN_ENABLED,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.SPLIT_SCREEN_USB_MUSIC_ENABLED,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.SPLIT_SCREEN_USB_VIDEO_ENABLED,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.TP_MESSAGE_TYPE,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.USB_VIDEO_STATE,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.USERPROFILE_DRIVER2_BINDED_BLE_KEY,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无
+空设置键,可复用持久化槽位,android.extension.car.USERPROFILE_DRIVER2_BINDED_BLUELINK_KEY,-,声明未使用,低（命名冲突风险小）,Settings.System.put/get 自测,无

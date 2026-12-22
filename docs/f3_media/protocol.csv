@@ -1,0 +1,19 @@
+类别,标识,值,含义,状态
+TP类型,TP_TYPE_BAIDU_MUSIC,0 → CAN TP 1260,百度音乐标题,被守卫拦
+TP类型,TP_TYPE_BT,1 → CAN TP 1270,蓝牙歌曲,被守卫拦
+TP类型,TP_TYPE_CARLIFE,2 → CAN TP 1264,CarLife,被守卫拦且传空串
+TP类型,TP_TYPE_CARPLAY,3 → CAN TP 1266,CarPlay,无宿主
+TP类型,TP_TYPE_FM,4-6 → CAN TP 1256,FM,被守卫拦
+TP类型,TP_TYPE_USB,14-17 → CAN TP 1168,USB 媒体,被守卫拦
+TP类型,TP_TYPE_NAVI,12 → CAN TP 1179,导航名,唯一可用
+守卫,CarTPMessageService.sendTPTitle,-,if (type!=12) return,CarTPMessageService:298
+属性,VENDOR_CANTX_HU_OPERATION_MODE,557869075,音源状态,可用
+音源值,OP_STATE_BAIDU,125,百度,CarTPMessageService:25
+音源值,OP_STATE_CARPLIFE,91,CarLife,CarTPMessageService:28
+音源值,OP_STATE_CARPLAY,110,CarPlay,CarTPMessageService:27
+音源值,OP_STATE_BT_AUDUIO,8,蓝牙音乐,同上
+音源值,OP_STATE_MY_MUSIC,12,我的音乐,同上
+音源值,OP_STATE_IPOD,97,iPod,同上
+音源值,OP_STATE_IBOX,1,iBox,同上
+属性,VENDOR_CANTX_HU_TRACK_NUMBER,557869079,曲目号(无歌名),存在
+清空,sendClearTpSignal,-,发 {0,0},可用

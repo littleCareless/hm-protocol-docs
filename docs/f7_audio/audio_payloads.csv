@@ -1,0 +1,29 @@
+cmd,名称,payload布局,值域,依据
+0,REQ_MUTE,[audioMode(0→3),flag],2字节,CarAudioManagerEx.setMuteCommand
+1,REQ_VOLUME,走VolumeGroup(非本命令),-,getVolumeGroupIdforLas/setGroupVolume
+2,REQ_MODE,[audioMode],1字节,setCurrentAudioMode
+3,CHIME_START,[],0字节,常量
+4,CHIME_STOP,[],0字节,常量
+5,REQ_TONE,[audioMode,band,value],band0低1中2高;-10..10,SoundSettingTone*
+6,REQ_POSITION,[audioMode,axis,value],axis0Fader1Balance;-10..10,SoundSettingPosition*
+7,REQ_PRESET,[audioMode,preset],1→0Rock 2→1Jazz 3→2Classic 4→3Popular,SoundSettingPresetEq
+8,REQ_LOUDNESS,[value],0off 1on 2default,AudioTypes.AUDIO_LOUDNESS_*
+9,REQ_DUCKING,[duck,level],0start 1end,sendDuckingCommangToMicom
+16,REQ_MICMUTE,[0/1],1字节,常量
+18,REQ_SDVC,[0/1],1字节,SoundAdvancedSdvc
+20,REQ_TUNINGEQ,[..],未细化,常量
+21,REQ_FLATEQ,[0/1],1字节,SoundFlatEq
+22,REQ_QUIETMODE,[0/1],1字节,SoundQuietMode
+23,REQ_ATTEN_DUR_CAMACT,[att],1字节,SoundPriorityBackupWarning
+24,REQ_ATTEN_DUR_NAVIGUIDE,[att],1字节,SoundPriorityNavigationGuidance
+25,REQ_NAVIGUIDEDUR_CALL,[att],1字节,SoundPriorityNavigationDuringCall
+26,START_MAXVOLUME,[vol],1字节,SoundPriorityStartupVolume
+27,BEEP,[idx],1字节,常量
+32,REQ_LASTVOLUME,[0/1],1字节,requestStartupVolume
+33,REQ_LASTSETUP,[0/1],1字节,常量
+34,SET_SETUPVALUE,原样透传,任意,SetupAudioValue
+40,CHIME_PAS,[..],未细化,常量
+41,CHIME_BEEP,[idx],1字节,setTouchBeep
+42,VIBRATION,[onOff,freqH,freqL,dbAtten],4字节,setVibration
+128,RECV_LAST_VOLUME,见STARTUP帧索引表,>=18字节,updateStartupVolume
+129,RECV_LAST_SETUP,[..],-,常量

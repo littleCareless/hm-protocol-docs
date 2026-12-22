@@ -1,0 +1,29 @@
+枚举,值,含义,来源
+Scale,0,METER,MCAN_TBT_SCALE_METER
+Scale,1,KILOMETER,MCAN_TBT_SCALE_KILOMETER
+Scale,2,MILE,MCAN_TBT_SCALE_MILE
+Scale,3,YARD,MCAN_TBT_SCALE_YARD
+Scale,4,FEET,MCAN_TBT_SCALE_FEET
+Scale,15,INVALID,MCAN_TBT_SCALE_INVALID
+RoadClass,0,UNKNOWN,SEG_FunctionalRoadClass
+RoadClass,1,FREEWAY,同上
+RoadClass,2,ARTERIAL(CITY FREEWAY),同上
+RoadClass,3,COUNTRY,同上
+RoadClass,4,COLLECTOR,同上
+RoadClass,5,LOCAL,同上
+RoadClass,6,ETC(FERRY_UNPAVED),同上
+RoadClass,7,INVALID,同上
+隧道RoadClass映射,1→1,Mapauto→MCAN,NaviClusterManager:335
+隧道RoadClass映射,2→2,同上,同上
+隧道RoadClass映射,3,4,5→3,同上,同上
+隧道RoadClass映射,6→4,同上,同上
+隧道RoadClass映射,7→5,同上,同上
+隧道距离哨兵,0→1022,无隧道距离,NaviClusterManager:431
+DisplayType,65-72,常规转向,NaviClusterManager:35
+DisplayType,204,某特殊转向,NaviClusterManager:54
+距离单位,0,米(<1000),DistanceInfo
+距离单位,1,公里(≥1000),DistanceInfo
+时间制式,1,12小时制,makeILSignal1E7 i12
+时间制式,2,24小时制,同上
+时间类型,1,ETA到达时刻,makeILSignal1E7 i13
+时间类型,2,剩余时长,同上

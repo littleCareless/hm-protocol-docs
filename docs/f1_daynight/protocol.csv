@@ -1,0 +1,11 @@
+类别,标识,值/ID,含义,来源
+传感器,VENDOR_CANRX_NIGHT_MODE,557862913,夜间(光照)状态 NightModeData.isNightMode,VehicleProperty.java:201
+属性,VENDOR_CANRX_AUTO_LIGHT_MODE,557858819,0 DEFAULT/1 DEACTIVATED/2 ACTIVATE/3 INVALID,VehicleProperty.java:128
+设置,android.extension.car.DISPLAY_MODE_TYPE,0/1/2,0 自动 1 白天 2 夜间,CarExtraSettings + ModeImpl
+设置,android.extension.car.DISPLAY_BRIGHTNESS_DAYLIGHT,-,白天亮度,CarServiceExtension SettingSync
+设置,android.extension.car.DISPLAY_BRIGHTNESS_NIGHT,-,夜间亮度,同上
+属性,VENDOR_SYSTEM_LCD_BRIGHTNESS_MODE,557887746,展示模式(SettingSync 同步),同上
+属性,VENDOR_SYSTEM_LCD_BRIGHTNESS_VALUE_DAY,557887747,白天亮度值,同上
+属性,VENDOR_SYSTEM_LCD_BRIGHTNESS_VALUE_NIGHT,557887748,夜间亮度值,同上
+属性,VENDOR_SYSTEM_LCD_BRIGHTNESS_LINK_CLUSTER,557887752,仪表亮度联动,同上
+属性,VENDOR_CANRX_CLU_DISP_BRIGHTNESS,557867010,仪表亮度回读,同上

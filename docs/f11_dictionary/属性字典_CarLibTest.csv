@@ -1,0 +1,18 @@
+domain,property,area,value,action,source
+com,VENDOR_CANTX_HVAC_AC,0,0,onClick : AC Off,./com/humaxdigital/automotive/carlibtest/hvac/HvacTestFragment.java:55
+com,VENDOR_CANTX_HVAC_AC,0,1,onClick : AC On,./com/humaxdigital/automotive/carlibtest/hvac/HvacTestFragment.java:59
+com,VENDOR_CANTX_HVAC_DEFOG,1,0,onClick : Front Def Off,./com/humaxdigital/automotive/carlibtest/hvac/HvacTestFragment.java:69
+com,VENDOR_CANTX_HVAC_DEFOG,1,1,onClick : Front Def On,./com/humaxdigital/automotive/carlibtest/hvac/HvacTestFragment.java:73
+com,VENDOR_CANTX_WINDOW_OPEN,64,5,onClick : Passenger Window Dn,./com/humaxdigital/automotive/carlibtest/cabin/CabinTestFragment.java:56
+com,VENDOR_CANTX_WINDOW_OPEN,64,6,onClick : Passenger Window Up,./com/humaxdigital/automotive/carlibtest/cabin/CabinTestFragment.java:62
+com,VENDOR_CANTX_WINDOW_OPEN,16,5,onClick : Driver Window Dn,./com/humaxdigital/automotive/carlibtest/cabin/CabinTestFragment.java:70
+com,VENDOR_CANTX_WINDOW_OPEN,16,6,onClick : Driver Window Up,./com/humaxdigital/automotive/carlibtest/cabin/CabinTestFragment.java:76
+com,VENDOR_CANTX_WINDOW_OPEN,256,5,onClick : Rear Left Window Dn,./com/humaxdigital/automotive/carlibtest/cabin/CabinTestFragment.java:84
+com,VENDOR_CANTX_WINDOW_OPEN,256,6,onClick : Rear Left Window Up,./com/humaxdigital/automotive/carlibtest/cabin/CabinTestFragment.java:90
+com,VENDOR_CANTX_WINDOW_OPEN,1024,5,onClick : Rear Right Window Dn,./com/humaxdigital/automotive/carlibtest/cabin/CabinTestFragment.java:96
+com,VENDOR_CANTX_WINDOW_OPEN,1024,6,onClick : Rear Right Window Up,./com/humaxdigital/automotive/carlibtest/cabin/CabinTestFragment.java:102
+com,VENDOR_CANTX_SUNROOF_BLIND_OPEN,0,2,onClick : Sunroof Blind Close,./com/humaxdigital/automotive/carlibtest/cabin/CabinTestFragment.java:110
+com,VENDOR_CANTX_SUNROOF_BLIND_OPEN,0,1,onClick : Sunroof Blind Open,./com/humaxdigital/automotive/carlibtest/cabin/CabinTestFragment.java:116
+com,VENDOR_CANTX_SUNROOF_GLASS_OPEN,0,2,onClick : Sunroof Glass Close,./com/humaxdigital/automotive/carlibtest/cabin/CabinTestFragment.java:122
+com,VENDOR_CANTX_SUNROOF_GLASS_OPEN,0,1,onClick : Sunroof Glass Open,./com/humaxdigital/automotive/carlibtest/cabin/CabinTestFragment.java:128
+com,VENDOR_CANTX_VR_ACTIVATED,0,1,onClick : VR Activated,./com/humaxdigital/automotive/carlibtest/system/SystemTestFragment.java:194

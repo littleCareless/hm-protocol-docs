@@ -1,0 +1,21 @@
+类别,标识,值,含义,状态
+属性,VENDOR_CANTX_NAVI_TUNNEL_EXIST,557869125,是否在隧道,仅未启用代码写
+属性,VENDOR_CANTX_NAVI_TUNNEL_DISTANCE,557869124,到隧道剩余距离(m),仅未启用代码写
+属性,VENDOR_CANTX_NAVI_TUNNEL_ROAD_CLASS,557869126,隧道道路等级,仅未启用代码写
+属性,VENDOR_CANTX_NAVI_CAM_ALERT_STATUS,557869127,摄像头提示(同族),存在
+设置,android.extension.car.ADVANCED_TUNNEL_MODE,默认1,隧道模式开关,生效于控制器
+动作,VENDOR_CANTX_WINDOW_OPEN,area 16/64/256/1024 → 6,四窗关闭,未启用代码
+动作,VENDOR_CANTX_SUNROOF_GLASS_OPEN,area 0 → 2,天窗玻璃关闭,未启用代码
+动作,VENDOR_CANTX_HVAC_RECIRC,area 0 → 1,空调内循环,未启用代码
+回读,VENDOR_CANRX_WINDOW_DETAIL_OPEN_STATUS,-,车窗状态(恢复用),控制器监听
+回读,VENDOR_CANRX_SUNROOF_GLASS_STATUS,-,天窗玻璃状态,同上
+回读,VENDOR_CANRX_SUNROOF_BLIND_STATUS,-,遮阳帘状态,同上
+阈值,AUTO_TUNNEL_DISTANCE,230,进入预备距离(m),控制器常量
+阈值,MULTIPLE_CONDITION / NEXT,400,连续隧道判断(m),同上
+阈值,SOLID_CONDITION,200,实心线判断(m),同上
+阈值,MARGIN,30,余量(m),同上
+阈值,取消校验,8000ms,进入后校验延迟,同上
+阈值,下一隧道等待,2000ms,CHECKING_NEXT_TUNNEL 窗口,同上
+广播,com.baidu.mapauto.map_change_route_tunnel,-,Mapauto 隧道改道(无 extra),唯一活信号
+入口,NavigationCluster.updateTunnelInfo,-,唯一入口但无人调用,未启用代码
+控制器,AutoTunnelController.getInstance,-,仅 NavigationCluster:207 调用,未实例化

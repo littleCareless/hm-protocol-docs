@@ -1,0 +1,11 @@
+车机键码,AOSP名称,语义,CarLife处理,CarLife枚举,枚举序号,条件与备注
+3,KEYCODE_HOME,主页,已定义但 HardKeyReceiver 未使用,—,—,仅常量存在
+5,KEYCODE_CALL,接听,UP 且 CarLife 在前台 → 发 TEL,eCL_KEYCODE_TEL,28,需 isCarLifeInForeground()
+6,KEYCODE_ENDCALL,挂断,UP：通话中发 PHONE_END；VR 显示中发 VR_STOP,eCL_KEYCODE_PHONE_END / VR_STOP,2 / 33,两个条件可先后命中
+110,KEYCODE_BUTTON_MODE,媒体源切换,不映射枚举，走状态机 setModeKeyPressed + mediaOSD,—,—,CarLife 为最后媒体源时才允许切源
+164,KEYCODE_VOLUME_MUTE,音量静音键,UP：未播放/未通话/无VR → 发 MUSIC RUNNING 起播；否则忽略,eCL_KEYCODE_MUTE（起播分支） ,18,需 checkCarLifeIsLastMode()
+166,KEYCODE_CHANNEL_UP,上一台/上一曲,仅当媒体播放中弹 OSD 提示不支持，不发命令,—,—,有意不处理
+167,KEYCODE_CHANNEL_DOWN,下一台/下一曲,同上,—,—,有意不处理
+231,KEYCODE_VOICE_ASSIST,语音助手 PTT,UP：按 VR 状态机发 VR_START 或 VR_STOP,eCL_KEYCODE_VR_START / VR_STOP,32 / 33,取决于 getModuleVRState()
+274,KEYCODE_MEDIA_STEP_FORWARD,SWC 下一曲,UP 且在 CarLife 源 → 发 SEEK_SUB,eCL_KEYCODE_SEEK_SUB,14,注意：forward 映射到 SUB
+275,KEYCODE_MEDIA_STEP_BACKWARD,SWC 上一曲,UP 且在 CarLife 源 → 发 SEEK_ADD,eCL_KEYCODE_SEEK_ADD,15,注意：backward 映射到 ADD

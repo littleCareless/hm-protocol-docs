@@ -1,0 +1,563 @@
+类,方法,完整签名
+ISimfConfig,GetVersion,ISimfConfig::GetVersion(ADMETA_VERSION&)
+ISimfConfig,GetOptionID,"ISimfConfig::GetOptionID(unsigned int, IAdmetaUTF8**)"
+ISimfConfig,LoadOptions,ISimfConfig::LoadOptions(char const*)
+ISimfConfig,SaveOptions,ISimfConfig::SaveOptions(char const*)
+ISimfConfig,SetLogLevel,ISimfConfig::SetLogLevel(ADMETA_LOGLEVEL)
+ISimfConfig,GetInterface,"ISimfConfig::GetInterface(void**, IAdmetaUnknown*)"
+ISimfConfig,ResetOptions,ISimfConfig::ResetOptions()
+ISimfConfig,GetOptionBlob,"ISimfConfig::GetOptionBlob(char const*, IAdmetaBlob**)"
+ISimfConfig,GetOptionEnum,"ISimfConfig::GetOptionEnum(char const*, IAdmetaUTF8**)"
+ISimfConfig,GetOptionFlag,"ISimfConfig::GetOptionFlag(char const*, ADMETA_OPTIONFLAG&)"
+ISimfConfig,GetOptionType,"ISimfConfig::GetOptionType(char const*, ADMETA_OPTIONTYPE&)"
+ISimfConfig,SetOptionBlob,"ISimfConfig::SetOptionBlob(char const*, void const*, unsigned int)"
+ISimfConfig,DeletePrsEntry,ISimfConfig::DeletePrsEntry(char const*)
+ISimfConfig,QueryInterface,"ISimfConfig::QueryInterface(void**, char const*)"
+ISimfConfig,GetDefaultFolders,"ISimfConfig::GetDefaultFolders(char const*, IAdmetaUTF8**, IAdmetaUTF8**)"
+ISimfConfig,GetOptionCallback,"ISimfConfig::GetOptionCallback(char const*, void const*&, void*&)"
+ISimfConfig,SetOptionCallback,"ISimfConfig::SetOptionCallback(char const*, void const*, void*)"
+ISimfConfig,SetPluginDirectory,ISimfConfig::SetPluginDirectory(char const*)
+ISimfConfig,SetCustomDecoderFactory,"ISimfConfig::SetCustomDecoderFactory(AdmetaError (*)(AdmetaMediaType const&, void**, char const*))"
+ISimfConfig,RefreshNetworkInterfaces,ISimfConfig::RefreshNetworkInterfaces()
+ISimfConfig,AddRef,ISimfConfig::AddRef()
+ISimfConfig,SetLog,"ISimfConfig::SetLog(ADMETA_LOGTARGET, ADMETA_LOGLEVEL, char const*, void (*)(void*, AdmetaLogItem const&), void*)"
+ISimfConfig,Release,ISimfConfig::Release()
+ISimfConfig,GetOption,"ISimfConfig::GetOption(char const*, IAdmetaUTF8**)"
+ISimfConfig,SetOption,"ISimfConfig::SetOption(char const*, char const*)"
+ISimfConfig,ISimfConfig,ISimfConfig::ISimfConfig()
+ISimfConfig,ISimfConfig,ISimfConfig::ISimfConfig()
+ISimfConfig,~ISimfConfig,ISimfConfig::~ISimfConfig()
+ISimfConfig,~ISimfConfig,ISimfConfig::~ISimfConfig()
+ISimfConfig,~ISimfConfig,ISimfConfig::~ISimfConfig()
+ISimfOption,GetOptionID,"ISimfOption::GetOptionID(unsigned int, IAdmetaUTF8**)"
+ISimfOption,LoadOptions,ISimfOption::LoadOptions(char const*)
+ISimfOption,SaveOptions,ISimfOption::SaveOptions(char const*)
+ISimfOption,GetInterface,"ISimfOption::GetInterface(void**, IAdmetaUnknown*)"
+ISimfOption,ResetOptions,ISimfOption::ResetOptions()
+ISimfOption,GetOptionBlob,"ISimfOption::GetOptionBlob(char const*, IAdmetaBlob**)"
+ISimfOption,GetOptionEnum,"ISimfOption::GetOptionEnum(char const*, IAdmetaUTF8**)"
+ISimfOption,GetOptionFlag,"ISimfOption::GetOptionFlag(char const*, ADMETA_OPTIONFLAG&)"
+ISimfOption,GetOptionType,"ISimfOption::GetOptionType(char const*, ADMETA_OPTIONTYPE&)"
+ISimfOption,SetOptionBlob,"ISimfOption::SetOptionBlob(char const*, void const*, unsigned int)"
+ISimfOption,QueryInterface,"ISimfOption::QueryInterface(void**, char const*)"
+ISimfOption,GetOptionCallback,"ISimfOption::GetOptionCallback(char const*, void const*&, void*&)"
+ISimfOption,SetOptionCallback,"ISimfOption::SetOptionCallback(char const*, void const*, void*)"
+ISimfOption,AddRef,ISimfOption::AddRef()
+ISimfOption,Release,ISimfOption::Release()
+ISimfOption,GetOption,"ISimfOption::GetOption(char const*, IAdmetaUTF8**)"
+ISimfOption,SetOption,"ISimfOption::SetOption(char const*, char const*)"
+ISimfOption,ISimfOption,ISimfOption::ISimfOption()
+ISimfOption,ISimfOption,ISimfOption::ISimfOption()
+ISimfOption,~ISimfOption,ISimfOption::~ISimfOption()
+ISimfOption,~ISimfOption,ISimfOption::~ISimfOption()
+ISimfOption,~ISimfOption,ISimfOption::~ISimfOption()
+ISimfPlayer,CloseTrack,ISimfPlayer::CloseTrack()
+ISimfPlayer,GetChapter,ISimfPlayer::GetChapter(AdmetaChapter&)
+ISimfPlayer,GetBuffered,ISimfPlayer::GetBuffered(AdmetaBuffered&)
+ISimfPlayer,GetDuration,ISimfPlayer::GetDuration(AdmetaPosition&)
+ISimfPlayer,GetPosition,ISimfPlayer::GetPosition(AdmetaPosition&)
+ISimfPlayer,GetTrackURL,ISimfPlayer::GetTrackURL(IAdmetaUTF8**)
+ISimfPlayer,InitPainter,ISimfPlayer::InitPainter(IAdmetaPainter**)
+ISimfPlayer,NextChapter,ISimfPlayer::NextChapter()
+ISimfPlayer,ResumeTitle,ISimfPlayer::ResumeTitle()
+ISimfPlayer,SelectAngle,ISimfPlayer::SelectAngle(unsigned int)
+ISimfPlayer,SelectAudio,ISimfPlayer::SelectAudio(unsigned int)
+ISimfPlayer,SetScanTime,ISimfPlayer::SetScanTime(unsigned int)
+ISimfPlayer,StepForward,ISimfPlayer::StepForward()
+ISimfPlayer,ActionButton,ISimfPlayer::ActionButton()
+ISimfPlayer,GetInterface,"ISimfPlayer::GetInterface(void**, IAdmetaUnknown*)"
+ISimfPlayer,GetMediaInfo,ISimfPlayer::GetMediaInfo(AdmetaMediaInfo&)
+ISimfPlayer,InitMetapool,ISimfPlayer::InitMetapool(IAdmetaMetapool**)
+ISimfPlayer,RestoreState,"ISimfPlayer::RestoreState(void const*, unsigned int)"
+ISimfPlayer,SelectButton,ISimfPlayer::SelectButton(unsigned int)
+ISimfPlayer,SimfPlayerCB,"ISimfPlayer::SimfPlayerCB(void*, void const*)"
+ISimfPlayer,StepBackward,ISimfPlayer::StepBackward()
+ISimfPlayer,TakeSnapshot,ISimfPlayer::TakeSnapshot(AdmetaThumbFormat&)
+ISimfPlayer,CEvent2SEvent,"ISimfPlayer::CEvent2SEvent(SimfMedia::SEvent&, AdmetaEvent const&)"
+ISimfPlayer,GetSubpicture,"ISimfPlayer::GetSubpicture(unsigned int, IAdmetaMediaType**)"
+ISimfPlayer,PreviousTrack,ISimfPlayer::PreviousTrack()
+ISimfPlayer,ReplayChapter,ISimfPlayer::ReplayChapter()
+ISimfPlayer,SEvent2CEvent,"ISimfPlayer::SEvent2CEvent(AdmetaEvent&, SimfMedia::SEvent&)"
+ISimfPlayer,SetEventQueue,ISimfPlayer::SetEventQueue(IAdmetaEventQueue*)
+ISimfPlayer,GetAudioParams,ISimfPlayer::GetAudioParams(AdmetaAudioParams&)
+ISimfPlayer,GetGraphStatus,ISimfPlayer::GetGraphStatus(AdmetaGraphStatus&)
+ISimfPlayer,GetQualityInfo,ISimfPlayer::GetQualityInfo(AdmetaQualityInfo&)
+ISimfPlayer,GetSessionPool,ISimfPlayer::GetSessionPool(IAdmetaMetapool**)
+ISimfPlayer,GetVideoParams,ISimfPlayer::GetVideoParams(AdmetaVideoParams&)
+ISimfPlayer,QueryInterface,"ISimfPlayer::QueryInterface(void**, char const*)"
+ISimfPlayer,SetAudioParams,ISimfPlayer::SetAudioParams(AdmetaAudioParams const&)
+ISimfPlayer,SetDistributed,ISimfPlayer::SetDistributed(AdmetaDistributed const&)
+ISimfPlayer,SetGraphParams,ISimfPlayer::SetGraphParams(AdmetaGraphParams const&)
+ISimfPlayer,SetRepeatTitle,ISimfPlayer::SetRepeatTitle(ADMETA_REPEAT_TITLE)
+ISimfPlayer,SetSessionData,ISimfPlayer::SetSessionData(IAdmetaMetapool*)
+ISimfPlayer,SetVideoParams,ISimfPlayer::SetVideoParams(AdmetaVideoParams const&)
+ISimfPlayer,PreviousChapter,ISimfPlayer::PreviousChapter()
+ISimfPlayer,SeekTitleChapter,"ISimfPlayer::SeekTitleChapter(unsigned int, unsigned int)"
+ISimfPlayer,SelectSubpicture,ISimfPlayer::SelectSubpicture(unsigned int)
+ISimfPlayer,SetEventCallback,"ISimfPlayer::SetEventCallback(void*, void (*)(void*, AdmetaEvent const&))"
+ISimfPlayer,SetEventSourceID,ISimfPlayer::SetEventSourceID(unsigned int)
+ISimfPlayer,SetRepeatChapter,ISimfPlayer::SetRepeatChapter(ADMETA_REPEAT_CHAPTER)
+ISimfPlayer,ReturnFromSubmenu,ISimfPlayer::ReturnFromSubmenu()
+ISimfPlayer,AcceptParentalLevel,ISimfPlayer::AcceptParentalLevel(unsigned int)
+ISimfPlayer,AddExternalSubtitle,ISimfPlayer::AddExternalSubtitle(char const*)
+ISimfPlayer,GetWindowDeviceName,ISimfPlayer::GetWindowDeviceName(IAdmetaUTF8**)
+ISimfPlayer,ActionButtonPosition,ISimfPlayer::ActionButtonPosition(AdmetaPoint const&)
+ISimfPlayer,InitPlaylistMetapool,ISimfPlayer::InitPlaylistMetapool(IAdmetaMetapool**)
+ISimfPlayer,SelectButtonPosition,ISimfPlayer::SelectButtonPosition(AdmetaPoint const&)
+ISimfPlayer,SelectButtonRelative,ISimfPlayer::SelectButtonRelative(AdmetaPoint const&)
+ISimfPlayer,GetTrackVFSAttributes,ISimfPlayer::GetTrackVFSAttributes(AdmetaVFSAttributes&)
+ISimfPlayer,SetTimeEventsInterval,ISimfPlayer::SetTimeEventsInterval(unsigned int)
+ISimfPlayer,SignalPlaylistChanged,ISimfPlayer::SignalPlaylistChanged()
+ISimfPlayer,GetDistributedServerURL,ISimfPlayer::GetDistributedServerURL(IAdmetaUTF8**)
+ISimfPlayer,SetAudioCaptureCallback,"ISimfPlayer::SetAudioCaptureCallback(void*, void (*)(void*, AdmetaCaptureItem const&), AdmetaAudioFormat const*, unsigned int)"
+ISimfPlayer,Play,ISimfPlayer::Play()
+ISimfPlayer,Seek,ISimfPlayer::Seek(AdmetaPosition const&)
+ISimfPlayer,Stop,ISimfPlayer::Stop()
+ISimfPlayer,AddRef,ISimfPlayer::AddRef()
+ISimfPlayer,Release,ISimfPlayer::Release()
+ISimfPlayer,GetAngle,"ISimfPlayer::GetAngle(unsigned int, IAdmetaMediaType**)"
+ISimfPlayer,GetAudio,"ISimfPlayer::GetAudio(unsigned int, IAdmetaMediaType**)"
+ISimfPlayer,GetTitle,ISimfPlayer::GetTitle(AdmetaTitle&)
+ISimfPlayer,SetSpeed,ISimfPlayer::SetSpeed(int)
+ISimfPlayer,ShowMenu,ISimfPlayer::ShowMenu(ADMETA_MENU)
+ISimfPlayer,AcceptCMI,ISimfPlayer::AcceptCMI(unsigned int)
+ISimfPlayer,GetStatus,ISimfPlayer::GetStatus(AdmetaStatus&)
+ISimfPlayer,NextTrack,ISimfPlayer::NextTrack()
+ISimfPlayer,OpenTrack,ISimfPlayer::OpenTrack(unsigned long long)
+ISimfPlayer,PlayTrack,ISimfPlayer::PlayTrack(unsigned long long)
+ISimfPlayer,SaveState,ISimfPlayer::SaveState(IAdmetaBlob**)
+ISimfPlayer,ISimfPlayer,ISimfPlayer::ISimfPlayer()
+ISimfPlayer,ISimfPlayer,ISimfPlayer::ISimfPlayer()
+ISimfPlayer,~ISimfPlayer,ISimfPlayer::~ISimfPlayer()
+ISimfPlayer,~ISimfPlayer,ISimfPlayer::~ISimfPlayer()
+ISimfPlayer,~ISimfPlayer,ISimfPlayer::~ISimfPlayer()
+ISimfWindow,InitBitmap,ISimfWindow::InitBitmap(IAdmetaWindowBitmap**)
+ISimfWindow,InitOverlay,"ISimfWindow::InitOverlay(int, unsigned int, IAdmetaWindowOverlay**)"
+ISimfWindow,GetInterface,"ISimfWindow::GetInterface(void**, IAdmetaUnknown*)"
+ISimfWindow,SetWindowPos,ISimfWindow::SetWindowPos(AdmetaRect const&)
+ISimfWindow,GetClientRect,ISimfWindow::GetClientRect(AdmetaRect&)
+ISimfWindow,GetDeviceName,ISimfWindow::GetDeviceName(AdmetaVideoParams&)
+ISimfWindow,SetEventQueue,ISimfWindow::SetEventQueue(IAdmetaEventQueue*)
+ISimfWindow,SetFullscreen,ISimfWindow::SetFullscreen(unsigned int)
+ISimfWindow,QueryInterface,"ISimfWindow::QueryInterface(void**, char const*)"
+ISimfWindow,SetPaintFreeze,ISimfWindow::SetPaintFreeze(unsigned int)
+ISimfWindow,SetScreenSaver,ISimfWindow::SetScreenSaver(unsigned int)
+ISimfWindow,SetEventCallback,"ISimfWindow::SetEventCallback(void*, void (*)(void*, AdmetaEvent const&))"
+ISimfWindow,SetEventSourceID,ISimfWindow::SetEventSourceID(unsigned int)
+ISimfWindow,GetWindowDeviceName,ISimfWindow::GetWindowDeviceName(IAdmetaUTF8**)
+ISimfWindow,AddRef,ISimfWindow::AddRef()
+ISimfWindow,GetCaps,ISimfWindow::GetCaps()
+ISimfWindow,Release,ISimfWindow::Release()
+ISimfWindow,ISimfWindow,ISimfWindow::ISimfWindow()
+ISimfWindow,ISimfWindow,ISimfWindow::ISimfWindow()
+ISimfWindow,~ISimfWindow,ISimfWindow::~ISimfWindow()
+ISimfWindow,~ISimfWindow,ISimfWindow::~ISimfWindow()
+ISimfWindow,~ISimfWindow,ISimfWindow::~ISimfWindow()
+ISimfPlayer2,CloseTrack,ISimfPlayer2::CloseTrack()
+ISimfPlayer2,GetChapter,ISimfPlayer2::GetChapter(AdmetaChapter&)
+ISimfPlayer2,GetBuffered,ISimfPlayer2::GetBuffered(AdmetaBuffered&)
+ISimfPlayer2,GetDuration,ISimfPlayer2::GetDuration(AdmetaPosition&)
+ISimfPlayer2,GetPosition,ISimfPlayer2::GetPosition(AdmetaPosition&)
+ISimfPlayer2,GetTrackURL,ISimfPlayer2::GetTrackURL(IAdmetaUTF8**)
+ISimfPlayer2,InitPainter,ISimfPlayer2::InitPainter(IAdmetaPainter**)
+ISimfPlayer2,ResumeTitle,ISimfPlayer2::ResumeTitle()
+ISimfPlayer2,SelectAngle,ISimfPlayer2::SelectAngle(unsigned int)
+ISimfPlayer2,SelectAudio,ISimfPlayer2::SelectAudio(unsigned int)
+ISimfPlayer2,SetScanTime,ISimfPlayer2::SetScanTime(unsigned int)
+ISimfPlayer2,StepForward,ISimfPlayer2::StepForward()
+ISimfPlayer2,GetInterface,"ISimfPlayer2::GetInterface(void**, IAdmetaUnknown*)"
+ISimfPlayer2,GetMediaInfo,ISimfPlayer2::GetMediaInfo(AdmetaMediaInfo&)
+ISimfPlayer2,InitMetapool,ISimfPlayer2::InitMetapool(IAdmetaMetapool**)
+ISimfPlayer2,PostKeyEvent,"ISimfPlayer2::PostKeyEvent(ADMETA_KEYEVENT, ADMETA_KEYMODIFIER, unsigned int)"
+ISimfPlayer2,RestoreState,"ISimfPlayer2::RestoreState(void const*, unsigned int)"
+ISimfPlayer2,SimfPlayerCB,"ISimfPlayer2::SimfPlayerCB(void*, void const*)"
+ISimfPlayer2,StepBackward,ISimfPlayer2::StepBackward()
+ISimfPlayer2,TakeSnapshot,ISimfPlayer2::TakeSnapshot(AdmetaThumbFormat&)
+ISimfPlayer2,GetSubpicture,"ISimfPlayer2::GetSubpicture(unsigned int, IAdmetaMediaType**)"
+ISimfPlayer2,GetTitleFlags,"ISimfPlayer2::GetTitleFlags(unsigned int, AdmetaTitleFlags&)"
+ISimfPlayer2,PreviousTrack,ISimfPlayer2::PreviousTrack()
+ISimfPlayer2,ReplayChapter,ISimfPlayer2::ReplayChapter()
+ISimfPlayer2,SetEventQueue,ISimfPlayer2::SetEventQueue(IAdmetaEventQueue*)
+ISimfPlayer2,GetAudioParams,ISimfPlayer2::GetAudioParams(AdmetaAudioParams&)
+ISimfPlayer2,GetGraphStatus,ISimfPlayer2::GetGraphStatus(AdmetaGraphStatus&)
+ISimfPlayer2,GetQualityInfo,ISimfPlayer2::GetQualityInfo(AdmetaQualityInfo&)
+ISimfPlayer2,GetSessionPool,ISimfPlayer2::GetSessionPool(IAdmetaMetapool**)
+ISimfPlayer2,GetVideoParams,ISimfPlayer2::GetVideoParams(AdmetaVideoParams&)
+ISimfPlayer2,PostMouseEvent,"ISimfPlayer2::PostMouseEvent(ADMETA_MOUSEEVENT, AdmetaPoint const&)"
+ISimfPlayer2,QueryInterface,"ISimfPlayer2::QueryInterface(void**, char const*)"
+ISimfPlayer2,SetAudioParams,ISimfPlayer2::SetAudioParams(AdmetaAudioParams const&)
+ISimfPlayer2,SetDistributed,ISimfPlayer2::SetDistributed(AdmetaDistributed const&)
+ISimfPlayer2,SetGraphParams,ISimfPlayer2::SetGraphParams(AdmetaGraphParams const&)
+ISimfPlayer2,SetRepeatTitle,ISimfPlayer2::SetRepeatTitle(ADMETA_REPEAT_TITLE)
+ISimfPlayer2,SetSessionData,ISimfPlayer2::SetSessionData(IAdmetaMetapool*)
+ISimfPlayer2,SetVideoParams,ISimfPlayer2::SetVideoParams(AdmetaVideoParams const&)
+ISimfPlayer2,PostKeyUserEvent,"ISimfPlayer2::PostKeyUserEvent(ADMETA_KEYEVENT, ADMETA_KEY, int)"
+ISimfPlayer2,SeekTitleChapter,"ISimfPlayer2::SeekTitleChapter(unsigned int, unsigned int)"
+ISimfPlayer2,SelectSubpicture,ISimfPlayer2::SelectSubpicture(unsigned int)
+ISimfPlayer2,SetEventCallback,"ISimfPlayer2::SetEventCallback(void*, void (*)(void*, AdmetaEvent const&))"
+ISimfPlayer2,SetEventSourceID,ISimfPlayer2::SetEventSourceID(unsigned int)
+ISimfPlayer2,SetRepeatChapter,ISimfPlayer2::SetRepeatChapter(ADMETA_REPEAT_CHAPTER)
+ISimfPlayer2,GetSecondaryAudio,"ISimfPlayer2::GetSecondaryAudio(unsigned int, IAdmetaMediaType**)"
+ISimfPlayer2,GetSecondaryVideo,"ISimfPlayer2::GetSecondaryVideo(unsigned int, IAdmetaMediaType**)"
+ISimfPlayer2,ReturnFromSubmenu,ISimfPlayer2::ReturnFromSubmenu()
+ISimfPlayer2,AddExternalSubtitle,ISimfPlayer2::AddExternalSubtitle(char const*)
+ISimfPlayer2,GetWindowDeviceName,ISimfPlayer2::GetWindowDeviceName(IAdmetaUTF8**)
+ISimfPlayer2,InitPlaylistMetapool,ISimfPlayer2::InitPlaylistMetapool(IAdmetaMetapool**)
+ISimfPlayer2,SelectSecondaryAudio,ISimfPlayer2::SelectSecondaryAudio(unsigned int)
+ISimfPlayer2,SelectSecondaryVideo,ISimfPlayer2::SelectSecondaryVideo(unsigned int)
+ISimfPlayer2,GetTrackVFSAttributes,ISimfPlayer2::GetTrackVFSAttributes(AdmetaVFSAttributes&)
+ISimfPlayer2,SelectSubpictureStyle,ISimfPlayer2::SelectSubpictureStyle(unsigned int)
+ISimfPlayer2,SetTimeEventsInterval,ISimfPlayer2::SetTimeEventsInterval(unsigned int)
+ISimfPlayer2,SignalPlaylistChanged,ISimfPlayer2::SignalPlaylistChanged()
+ISimfPlayer2,GetDistributedServerURL,ISimfPlayer2::GetDistributedServerURL(IAdmetaUTF8**)
+ISimfPlayer2,Play,ISimfPlayer2::Play()
+ISimfPlayer2,Seek,ISimfPlayer2::Seek(AdmetaPosition const&)
+ISimfPlayer2,AddRef,ISimfPlayer2::AddRef()
+ISimfPlayer2,Release,ISimfPlayer2::Release()
+ISimfPlayer2,GetAngle,"ISimfPlayer2::GetAngle(unsigned int, IAdmetaMediaType**)"
+ISimfPlayer2,GetAudio,"ISimfPlayer2::GetAudio(unsigned int, IAdmetaMediaType**)"
+ISimfPlayer2,GetTitle,ISimfPlayer2::GetTitle(AdmetaTitle&)
+ISimfPlayer2,ShowMenu,ISimfPlayer2::ShowMenu(ADMETA_MENU)
+ISimfPlayer2,GetStatus,ISimfPlayer2::GetStatus(AdmetaStatus&)
+ISimfPlayer2,NextTrack,ISimfPlayer2::NextTrack()
+ISimfPlayer2,OpenTrack,ISimfPlayer2::OpenTrack(unsigned long long)
+ISimfPlayer2,PlayTrack,ISimfPlayer2::PlayTrack(unsigned long long)
+ISimfPlayer2,SaveState,ISimfPlayer2::SaveState(IAdmetaBlob**)
+ISimfPlayer2,ISimfPlayer2,ISimfPlayer2::ISimfPlayer2()
+ISimfPlayer2,ISimfPlayer2,ISimfPlayer2::ISimfPlayer2()
+ISimfPlayer2,~ISimfPlayer2,ISimfPlayer2::~ISimfPlayer2()
+ISimfPlayer2,~ISimfPlayer2,ISimfPlayer2::~ISimfPlayer2()
+ISimfPlayer2,~ISimfPlayer2,ISimfPlayer2::~ISimfPlayer2()
+ISimfUnknown,QueryInterface,"ISimfUnknown::QueryInterface(void**, char const*)"
+ISimfUnknown,AddRef,ISimfUnknown::AddRef()
+ISimfUnknown,Release,ISimfUnknown::Release()
+ISimfDataPort,NotiThread,ISimfDataPort::NotiThread(void*)
+ISimfDataPort,GetInterface,"ISimfDataPort::GetInterface(void**, IAdmetaUnknown*)"
+ISimfDataPort,QueryInterface,"ISimfDataPort::QueryInterface(void**, char const*)"
+ISimfDataPort,Open,"ISimfDataPort::Open(char const*, char const*)"
+ISimfDataPort,Read,"ISimfDataPort::Read(void*, unsigned int, unsigned int*)"
+ISimfDataPort,Close,ISimfDataPort::Close()
+ISimfDataPort,Write,"ISimfDataPort::Write(void const*, unsigned int, unsigned int*)"
+ISimfDataPort,AddRef,ISimfDataPort::AddRef()
+ISimfDataPort,Cancel,ISimfDataPort::Cancel()
+ISimfDataPort,Enable,ISimfDataPort::Enable()
+ISimfDataPort,Release,ISimfDataPort::Release()
+ISimfDataPort,NotiFunc,ISimfDataPort::NotiFunc()
+ISimfDataPort,OpenDone,ISimfDataPort::OpenDone(SimfMedia::SEvent)
+ISimfDataPort,ReadDone,ISimfDataPort::ReadDone(SimfMedia::SEvent)
+ISimfDataPort,ISimfDataPort,ISimfDataPort::ISimfDataPort()
+ISimfDataPort,ISimfDataPort,ISimfDataPort::ISimfDataPort()
+ISimfDataPort,~ISimfDataPort,ISimfDataPort::~ISimfDataPort()
+ISimfDataPort,~ISimfDataPort,ISimfDataPort::~ISimfDataPort()
+ISimfDataPort,~ISimfDataPort,ISimfDataPort::~ISimfDataPort()
+ISimfMetapool,GetInterface,"ISimfMetapool::GetInterface(void**, IAdmetaUnknown*)"
+ISimfMetapool,QueryInterface,"ISimfMetapool::QueryInterface(void**, char const*)"
+ISimfMetapool,SetSimfMetapool,ISimfMetapool::SetSimfMetapool(SimfMedia::Ref<SimfEngine::SimfMetapool>)
+ISimfMetapool,convAdmetaAttsFromSAttrs,"ISimfMetapool::convAdmetaAttsFromSAttrs(AdmetaMetaAttributes&, SimfEngine::SimfMetapool::_Attr const&)"
+ISimfMetapool,AddRef,ISimfMetapool::AddRef()
+ISimfMetapool,AddItem,"ISimfMetapool::AddItem(char const*, ADMETA_METATYPE, ADMETA_METALANG, unsigned int, unsigned int, void const*, unsigned int, unsigned int)"
+ISimfMetapool,AddPool,ISimfMetapool::AddPool(IAdmetaMetapool const*)
+ISimfMetapool,AddUTF8,"ISimfMetapool::AddUTF8(char const*, ADMETA_METALANG, unsigned int, unsigned int, char const*, unsigned int)"
+ISimfMetapool,Refresh,ISimfMetapool::Refresh()
+ISimfMetapool,Release,ISimfMetapool::Release()
+ISimfMetapool,AddUint32,"ISimfMetapool::AddUint32(char const*, unsigned int, unsigned int, unsigned int, unsigned int)"
+ISimfMetapool,AddUint64,"ISimfMetapool::AddUint64(char const*, unsigned int, unsigned int, unsigned long long, unsigned int)"
+ISimfMetapool,RemoveAll,ISimfMetapool::RemoveAll()
+ISimfMetapool,ISimfMetapool,ISimfMetapool::ISimfMetapool()
+ISimfMetapool,ISimfMetapool,ISimfMetapool::ISimfMetapool()
+ISimfMetapool,~ISimfMetapool,ISimfMetapool::~ISimfMetapool()
+ISimfMetapool,~ISimfMetapool,ISimfMetapool::~ISimfMetapool()
+ISimfMetapool,~ISimfMetapool,ISimfMetapool::~ISimfMetapool()
+ISimfPlaylist,GetOpenURL,ISimfPlaylist::GetOpenURL(IAdmetaUTF8**)
+ISimfPlaylist,AppendTrack,"ISimfPlaylist::AppendTrack(char const*, unsigned long long*)"
+ISimfPlaylist,GetMetapool,"ISimfPlaylist::GetMetapool(unsigned long long, unsigned int, IAdmetaMetapool**)"
+ISimfPlaylist,SelectTrack,"ISimfPlaylist::SelectTrack(unsigned long long, AdmetaSelectParams const&, unsigned int)"
+ISimfPlaylist,AppendSource,ISimfPlaylist::AppendSource(IAdmetaUnknown*)
+ISimfPlaylist,AttachPlayer,"ISimfPlaylist::AttachPlayer(IAdmetaPlayer*, unsigned int)"
+ISimfPlaylist,GetCandidate,"ISimfPlaylist::GetCandidate(unsigned int, AdmetaQueryCandidate&)"
+ISimfPlaylist,GetInterface,"ISimfPlaylist::GetInterface(void**, IAdmetaUnknown*)"
+ISimfPlaylist,InitPlayback,ISimfPlaylist::InitPlayback(IAdmetaPlayer**)
+ISimfPlaylist,AttachPlayer2,"ISimfPlaylist::AttachPlayer2(IAdmetaPlayer2*, unsigned int)"
+ISimfPlaylist,CEvent2SEvent,"ISimfPlaylist::CEvent2SEvent(SimfMedia::SEvent&, AdmetaEvent const&)"
+ISimfPlaylist,GetAlphaIndex,"ISimfPlaylist::GetAlphaIndex(unsigned int, AdmetaAlphaIndex&)"
+ISimfPlaylist,InitPlayback2,ISimfPlaylist::InitPlayback2(IAdmetaPlayer2**)
+ISimfPlaylist,SEvent2CEvent,"ISimfPlaylist::SEvent2CEvent(AdmetaEvent&, SimfMedia::SEvent&)"
+ISimfPlaylist,SetEventQueue,ISimfPlaylist::SetEventQueue(IAdmetaEventQueue*)
+ISimfPlaylist,SetRandomSeed,ISimfPlaylist::SetRandomSeed(unsigned int)
+ISimfPlaylist,QueryInterface,"ISimfPlaylist::QueryInterface(void**, char const*)"
+ISimfPlaylist,SimfPlaylistCB,"ISimfPlaylist::SimfPlaylistCB(void*, void const*)"
+ISimfPlaylist,SetEventCallback,"ISimfPlaylist::SetEventCallback(void*, void (*)(void*, AdmetaEvent const&))"
+ISimfPlaylist,SetEventSourceID,ISimfPlaylist::SetEventSourceID(unsigned int)
+ISimfPlaylist,AppendTrackWithID,"ISimfPlaylist::AppendTrackWithID(unsigned long long, char const*)"
+ISimfPlaylist,GetCandidateCount,ISimfPlaylist::GetCandidateCount()
+ISimfPlaylist,GetAlphaIndexCount,ISimfPlaylist::GetAlphaIndexCount()
+ISimfPlaylist,GetIndexOfTrackOffset,ISimfPlaylist::GetIndexOfTrackOffset(unsigned int)
+ISimfPlaylist,GetTrackOffsetAtIndex,ISimfPlaylist::GetTrackOffsetAtIndex(unsigned int)
+ISimfPlaylist,Find,ISimfPlaylist::Find(char const*)
+ISimfPlaylist,Move,"ISimfPlaylist::Move(unsigned int, unsigned long long const*, unsigned int)"
+ISimfPlaylist,Open,"ISimfPlaylist::Open(char const*, unsigned int, AdmetaVFSAttributes&)"
+ISimfPlaylist,Close,ISimfPlaylist::Close(unsigned int)
+ISimfPlaylist,AddRef,ISimfPlaylist::AddRef()
+ISimfPlaylist,Cancel,ISimfPlaylist::Cancel()
+ISimfPlaylist,Enable,ISimfPlaylist::Enable()
+ISimfPlaylist,Freeze,ISimfPlaylist::Freeze(ADMETA_PLFREEZE)
+ISimfPlaylist,GetURL,"ISimfPlaylist::GetURL(unsigned long long, unsigned int, IAdmetaUTF8**)"
+ISimfPlaylist,Remove,"ISimfPlaylist::Remove(unsigned long long const*, unsigned int)"
+ISimfPlaylist,Select,"ISimfPlaylist::Select(AdmetaSelectParams const&, unsigned int)"
+ISimfPlaylist,GetName,ISimfPlaylist::GetName(IAdmetaUTF8**)
+ISimfPlaylist,Release,ISimfPlaylist::Release()
+ISimfPlaylist,SetName,ISimfPlaylist::SetName(char const*)
+ISimfPlaylist,GetCount,ISimfPlaylist::GetCount()
+ISimfPlaylist,GetIndex,ISimfPlaylist::GetIndex(unsigned long long)
+ISimfPlaylist,GetOrder,ISimfPlaylist::GetOrder()
+ISimfPlaylist,GetTrack,ISimfPlaylist::GetTrack(unsigned int)
+ISimfPlaylist,SetOrder,ISimfPlaylist::SetOrder(ADMETA_PLORDER)
+ISimfPlaylist,GetRepeat,ISimfPlaylist::GetRepeat()
+ISimfPlaylist,RemoveAll,ISimfPlaylist::RemoveAll()
+ISimfPlaylist,SetRepeat,ISimfPlaylist::SetRepeat(ADMETA_PLREPEAT)
+ISimfPlaylist,ISimfPlaylist,ISimfPlaylist::ISimfPlaylist()
+ISimfPlaylist,ISimfPlaylist,ISimfPlaylist::ISimfPlaylist()
+ISimfPlaylist,~ISimfPlaylist,ISimfPlaylist::~ISimfPlaylist()
+ISimfPlaylist,~ISimfPlaylist,ISimfPlaylist::~ISimfPlaylist()
+ISimfPlaylist,~ISimfPlaylist,ISimfPlaylist::~ISimfPlaylist()
+ISimfAppleAuth,GetInterface,"ISimfAppleAuth::GetInterface(void**, IAdmetaUnknown*)"
+ISimfAppleAuth,GetCertificate,"ISimfAppleAuth::GetCertificate(void*, unsigned int, unsigned int*)"
+ISimfAppleAuth,QueryInterface,"ISimfAppleAuth::QueryInterface(void**, char const*)"
+ISimfAppleAuth,GetSerialNumber,"ISimfAppleAuth::GetSerialNumber(void*, unsigned int, unsigned int*)"
+ISimfAppleAuth,GetChallengeResponse,"ISimfAppleAuth::GetChallengeResponse(void*, unsigned int, unsigned int*, void const*, unsigned int)"
+ISimfAppleAuth,Open,"ISimfAppleAuth::Open(char const*, char const*, unsigned int)"
+ISimfAppleAuth,AddRef,ISimfAppleAuth::AddRef()
+ISimfAppleAuth,Release,ISimfAppleAuth::Release()
+ISimfAppleAuth,ISimfAppleAuth,ISimfAppleAuth::ISimfAppleAuth()
+ISimfAppleAuth,ISimfAppleAuth,ISimfAppleAuth::ISimfAppleAuth()
+ISimfAppleAuth,~ISimfAppleAuth,ISimfAppleAuth::~ISimfAppleAuth()
+ISimfAppleAuth,~ISimfAppleAuth,ISimfAppleAuth::~ISimfAppleAuth()
+ISimfAppleAuth,~ISimfAppleAuth,ISimfAppleAuth::~ISimfAppleAuth()
+ISimfEventQueue,ReadCancel,ISimfEventQueue::ReadCancel()
+ISimfEventQueue,ReadEnable,ISimfEventQueue::ReadEnable()
+ISimfEventQueue,GetInterface,"ISimfEventQueue::GetInterface(void**, IAdmetaUnknown*)"
+ISimfEventQueue,QueryInterface,"ISimfEventQueue::QueryInterface(void**, char const*)"
+ISimfEventQueue,Post,ISimfEventQueue::Post(AdmetaEvent const&)
+ISimfEventQueue,Read,"ISimfEventQueue::Read(AdmetaEvent&, unsigned int)"
+ISimfEventQueue,AddRef,ISimfEventQueue::AddRef()
+ISimfEventQueue,Release,ISimfEventQueue::Release()
+ISimfEventQueue,RemoveAll,ISimfEventQueue::RemoveAll()
+ISimfEventQueue,ISimfEventQueue,ISimfEventQueue::ISimfEventQueue()
+ISimfEventQueue,ISimfEventQueue,ISimfEventQueue::ISimfEventQueue()
+ISimfEventQueue,~ISimfEventQueue,ISimfEventQueue::~ISimfEventQueue()
+ISimfEventQueue,~ISimfEventQueue,ISimfEventQueue::~ISimfEventQueue()
+ISimfEventQueue,~ISimfEventQueue,ISimfEventQueue::~ISimfEventQueue()
+ISimfLogAppender,GetInterface,"ISimfLogAppender::GetInterface(void**, IAdmetaUnknown*)"
+ISimfLogAppender,QueryInterface,"ISimfLogAppender::QueryInterface(void**, char const*)"
+ISimfLogAppender,Open,"ISimfLogAppender::Open(ADMETA_LOGTARGET, char const*)"
+ISimfLogAppender,Open,"ISimfLogAppender::Open(void*, void (*)(void*, AdmetaLogItem const&), char const*)"
+ISimfLogAppender,Close,ISimfLogAppender::Close()
+ISimfLogAppender,AddRef,ISimfLogAppender::AddRef()
+ISimfLogAppender,Release,ISimfLogAppender::Release()
+ISimfLogAppender,SetLevel,"ISimfLogAppender::SetLevel(ADMETA_LOGLEVEL, char const*)"
+ISimfLogAppender,SetLayout,ISimfLogAppender::SetLayout(ADMETA_LOGLAYOUT)
+ISimfLogAppender,ISimfLogAppender,ISimfLogAppender::ISimfLogAppender()
+ISimfLogAppender,ISimfLogAppender,ISimfLogAppender::ISimfLogAppender()
+ISimfLogAppender,~ISimfLogAppender,ISimfLogAppender::~ISimfLogAppender()
+ISimfLogAppender,~ISimfLogAppender,ISimfLogAppender::~ISimfLogAppender()
+ISimfLogAppender,~ISimfLogAppender,ISimfLogAppender::~ISimfLogAppender()
+ISimfIAP,AcceptCall,"ISimfIAP::AcceptCall(ADMETA_IAP_COMMUNICATIONS_ACCEPTCALLACTION, char const*)"
+ISimfIAP,MergeCalls,ISimfIAP::MergeCalls()
+ISimfIAP,NotiThread,ISimfIAP::NotiThread(void*)
+ISimfIAP,GetInterface,"ISimfIAP::GetInterface(void**, IAdmetaUnknown*)"
+ISimfIAP,InitiateCall,"ISimfIAP::InitiateCall(ADMETA_IAP_COMMUNICATIONS_CALLTYPE, char const*, ADMETA_IAP_COMMUNICATIONS_SERVICE, char const*)"
+ISimfIAP,SendHIDReport,"ISimfIAP::SendHIDReport(char const*, void const*, unsigned int)"
+ISimfIAP,StopVoiceOver,ISimfIAP::StopVoiceOver()
+ISimfIAP,EAPSessionPost,"ISimfIAP::EAPSessionPost(unsigned short, void const*, int)"
+ISimfIAP,EAPSessionRecv,"ISimfIAP::EAPSessionRecv(unsigned short, IAdmetaBlob**)"
+ISimfIAP,EAPSessionSend,"ISimfIAP::EAPSessionSend(unsigned short, void const*, int)"
+ISimfIAP,QueryInterface,"ISimfIAP::QueryInterface(void**, char const*)"
+ISimfIAP,StartVoiceOver,ISimfIAP::StartVoiceOver()
+ISimfIAP,StopListUpdates,ISimfIAP::StopListUpdates()
+ISimfIAP,EAPSessionStatus,"ISimfIAP::EAPSessionStatus(unsigned short, ADMETA_IAP_EAP_SESSION_STATUS)"
+ISimfIAP,HoldStatusUpdate,"ISimfIAP::HoldStatusUpdate(bool, char const*)"
+ISimfIAP,MuteStatusUpdate,ISimfIAP::MuteStatusUpdate(bool)
+ISimfIAP,RequestAppLaunch,"ISimfIAP::RequestAppLaunch(char const*, ADMETA_IAP_APP_LAUNCH_ALERT)"
+ISimfIAP,StartListUpdates,ISimfIAP::StartListUpdates(AdmetaIAPCommunicationsListRequest const&)
+ISimfIAP,StopPowerUpdates,ISimfIAP::StopPowerUpdates()
+ISimfIAP,SendVehicleStatus,ISimfIAP::SendVehicleStatus(AdmetaIAPVehicleStatus const&)
+ISimfIAP,StartPowerUpdates,ISimfIAP::StartPowerUpdates(AdmetaIAPPowerUpdate const&)
+ISimfIAP,StopAssistiveTouch,ISimfIAP::StopAssistiveTouch()
+ISimfIAP,Callback_ListUpdate,ISimfIAP::Callback_ListUpdate(SimfMedia::SEvent)
+ISimfIAP,Callback_OpenResult,ISimfIAP::Callback_OpenResult(SimfMedia::SEvent)
+ISimfIAP,StartAssistiveTouch,ISimfIAP::StartAssistiveTouch()
+ISimfIAP,Callback_PowerUpdate,ISimfIAP::Callback_PowerUpdate(SimfMedia::SEvent)
+ISimfIAP,StopCallStateUpdates,ISimfIAP::StopCallStateUpdates()
+ISimfIAP,StopVoiceOverUpdates,ISimfIAP::StopVoiceOverUpdates()
+ISimfIAP,ResumeDefaultPlayback,ISimfIAP::ResumeDefaultPlayback()
+ISimfIAP,SendPowerSourceUpdate,ISimfIAP::SendPowerSourceUpdate(AdmetaIAPPowerSourceUpdate const&)
+ISimfIAP,SetMediaLibraryStatus,ISimfIAP::SetMediaLibraryStatus(unsigned int)
+ISimfIAP,StartCallStateUpdates,ISimfIAP::StartCallStateUpdates(unsigned int)
+ISimfIAP,StartVoiceOverUpdates,"ISimfIAP::StartVoiceOverUpdates(bool, bool, bool)"
+ISimfIAP,Callback_EndEAPSession,ISimfIAP::Callback_EndEAPSession(SimfMedia::SEvent)
+ISimfIAP,RequestWiFiInformation,ISimfIAP::RequestWiFiInformation()
+ISimfIAP,SendLocationInformation,"ISimfIAP::SendLocationInformation(int, char const**)"
+ISimfIAP,SetMediaLibraryProgress,"ISimfIAP::SetMediaLibraryProgress(char const*, unsigned int)"
+ISimfIAP,StopMediaLibraryUpdates,ISimfIAP::StopMediaLibraryUpdates(char const*)
+ISimfIAP,Callback_CallStateUpdate,ISimfIAP::Callback_CallStateUpdate(SimfMedia::SEvent)
+ISimfIAP,StartMediaLibraryUpdates,"ISimfIAP::StartMediaLibraryUpdates(char const*, char const*, unsigned long long, unsigned int, unsigned long long)"
+ISimfIAP,StopRouteGuidanceUpdates,ISimfIAP::StopRouteGuidanceUpdates(AdmetaIAP2UI16Array)
+ISimfIAP,Callback_EAPPacketArrived,ISimfIAP::Callback_EAPPacketArrived(SimfMedia::SEvent)
+ISimfIAP,RequestVoiceOverPauseText,ISimfIAP::RequestVoiceOverPauseText()
+ISimfIAP,RequestVoiceOverSpeakText,ISimfIAP::RequestVoiceOverSpeakText(AdmetaIAP2Utf8)
+ISimfIAP,StartRouteGuidanceUpdates,ISimfIAP::StartRouteGuidanceUpdates(AdmetaIAP2UI16Array)
+ISimfIAP,StopCommunicationsUpdates,ISimfIAP::StopCommunicationsUpdates()
+ISimfIAP,Callback_StopVehicleStatus,ISimfIAP::Callback_StopVehicleStatus(SimfMedia::SEvent)
+ISimfIAP,RequestVoiceOverMoveCursor,ISimfIAP::RequestVoiceOverMoveCursor(ADMETA_IAP_VOICEOVER_CURSOR_DIRECTION)
+ISimfIAP,RequestVoiceOverResumeText,ISimfIAP::RequestVoiceOverResumeText()
+ISimfIAP,RequestVoiceOverScrollPage,ISimfIAP::RequestVoiceOverScrollPage(ADMETA_IAP_VOICEOVER_SCROLL_DIRECTION)
+ISimfIAP,StartCommunicationsUpdates,ISimfIAP::StartCommunicationsUpdates(AdmetaIAPCommunicationsUpdate const&)
+ISimfIAP,StopVoiceOverCursorUpdates,ISimfIAP::StopVoiceOverCursorUpdates()
+ISimfIAP,Callback_StartVehicleStatus,ISimfIAP::Callback_StartVehicleStatus(SimfMedia::SEvent)
+ISimfIAP,SendPlayMediaLibraryCommand,"ISimfIAP::SendPlayMediaLibraryCommand(char const*, ADMETA_IAP_PLAYMEDIALIBRARY_COMMAND, AdmetaIAP2UI32, AdmetaIAP2UI64, AdmetaIAP2UI64, AdmetaIAP2UI64Array)"
+ISimfIAP,StartVoiceOverCursorUpdates,"ISimfIAP::StartVoiceOverCursorUpdates(bool, bool, bool, bool)"
+ISimfIAP,StopMediaLibraryInformation,ISimfIAP::StopMediaLibraryInformation()
+ISimfIAP,Callback_EAPSessionInitiated,ISimfIAP::Callback_EAPSessionInitiated(SimfMedia::SEvent)
+ISimfIAP,StartMediaLibraryInformation,"ISimfIAP::StartMediaLibraryInformation(IAdmetaIAPMediaLibraryAccess*, unsigned int)"
+ISimfIAP,BluetoothComponentInformation,"ISimfIAP::BluetoothComponentInformation(int, AdmetaIAPBluetoothStatus const*)"
+ISimfIAP,Callback_CommunicationsUpdate,ISimfIAP::Callback_CommunicationsUpdate(SimfMedia::SEvent)
+ISimfIAP,RequestVoiceOverConfiguration,"ISimfIAP::RequestVoiceOverConfiguration(AdmetaIAP2UI08, AdmetaIAP2UI08)"
+ISimfIAP,SignalMediaLibraryQueryUpdate,ISimfIAP::SignalMediaLibraryQueryUpdate(unsigned int)
+ISimfIAP,StopAssistiveTouchInformation,ISimfIAP::StopAssistiveTouchInformation()
+ISimfIAP,RequestVoiceOverActivateCursor,ISimfIAP::RequestVoiceOverActivateCursor()
+ISimfIAP,StartAssistiveTouchInformation,ISimfIAP::StartAssistiveTouchInformation()
+ISimfIAP,StopBluetoothConnectionUpdates,ISimfIAP::StopBluetoothConnectionUpdates()
+ISimfIAP,IdentificationInformationUpdate,"ISimfIAP::IdentificationInformationUpdate(char const*, char const*, char const*, char const*, char const*, char const*, char const*)"
+ISimfIAP,StartBluetoothConnectionUpdates,ISimfIAP::StartBluetoothConnectionUpdates()
+ISimfIAP,Callback_StopLocationInformation,ISimfIAP::Callback_StopLocationInformation(SimfMedia::SEvent)
+ISimfIAP,OOBBTPairingAccessoryInformation,"ISimfIAP::OOBBTPairingAccessoryInformation(unsigned short, unsigned int)"
+ISimfIAP,Callback_StartLocationInformation,ISimfIAP::Callback_StartLocationInformation(SimfMedia::SEvent)
+ISimfIAP,OOBBTPairingCompletionInformation,ISimfIAP::OOBBTPairingCompletionInformation(unsigned char)
+ISimfIAP,AccessoryWiFiConfigurationInformation,ISimfIAP::AccessoryWiFiConfigurationInformation(AdmetaIAPAccessoryWifiConfigInfo const&)
+ISimfIAP,Callback_GPRMCDataStatusValuesNotification,ISimfIAP::Callback_GPRMCDataStatusValuesNotification(SimfMedia::SEvent)
+ISimfIAP,Open,"ISimfIAP::Open(char const*, unsigned int, AdmetaIAPConfig*, AdmetaIAPAttributes&)"
+ISimfIAP,Close,ISimfIAP::Close()
+ISimfIAP,close,"ISimfIAP::close(bool&, SimfMedia::SEvent)"
+ISimfIAP,AddRef,ISimfIAP::AddRef()
+ISimfIAP,EndCall,"ISimfIAP::EndCall(ADMETA_IAP_COMMUNICATIONS_ENDCALLACTION, char const*)"
+ISimfIAP,Release,ISimfIAP::Release()
+ISimfIAP,StopHID,ISimfIAP::StopHID(char const*)
+ISimfIAP,NotiFunc,ISimfIAP::NotiFunc()
+ISimfIAP,SendDTMF,"ISimfIAP::SendDTMF(ADMETA_IAP_COMMUNICATIONS_DTMFTONE, char const*)"
+ISimfIAP,StartHID,ISimfIAP::StartHID(char const*)
+ISimfIAP,SwapCalls,ISimfIAP::SwapCalls()
+ISimfIAP,ISimfIAP,ISimfIAP::ISimfIAP()
+ISimfIAP,ISimfIAP,ISimfIAP::ISimfIAP()
+ISimfIAP,~ISimfIAP,ISimfIAP::~ISimfIAP()
+ISimfIAP,~ISimfIAP,ISimfIAP::~ISimfIAP()
+ISimfIAP,~ISimfIAP,ISimfIAP::~ISimfIAP()
+ISimfVFS,OpenSource,"ISimfVFS::OpenSource(IAdmetaUnknown*, unsigned int, AdmetaVFSAttributes&, IAdmetaMetapool**)"
+ISimfVFS,GetInterface,"ISimfVFS::GetInterface(void**, IAdmetaUnknown*)"
+ISimfVFS,GetMediaInfo,ISimfVFS::GetMediaInfo(AdmetaMediaInfo&)
+ISimfVFS,GetTitleInfo,"ISimfVFS::GetTitleInfo(unsigned int, AdmetaTitle&)"
+ISimfVFS,GetAudioStream,"ISimfVFS::GetAudioStream(unsigned int, IAdmetaMediaType**)"
+ISimfVFS,GetChapterInfo,"ISimfVFS::GetChapterInfo(unsigned int, unsigned int, AdmetaChapter&)"
+ISimfVFS,GetVideoStream,"ISimfVFS::GetVideoStream(unsigned int, IAdmetaMediaType**)"
+ISimfVFS,QueryInterface,"ISimfVFS::QueryInterface(void**, char const*)"
+ISimfVFS,SetThumbFormat,ISimfVFS::SetThumbFormat(AdmetaThumbFormat const&)
+ISimfVFS,SetThumbQuality,ISimfVFS::SetThumbQuality(unsigned int)
+ISimfVFS,GetSubpictureStream,"ISimfVFS::GetSubpictureStream(unsigned int, IAdmetaMediaType**)"
+ISimfVFS,Open,"ISimfVFS::Open(char const*, unsigned int, AdmetaVFSAttributes&, IAdmetaMetapool**)"
+ISimfVFS,Close,ISimfVFS::Close()
+ISimfVFS,Watch,"ISimfVFS::Watch(IAdmetaMetapool**, unsigned int)"
+ISimfVFS,AddRef,ISimfVFS::AddRef()
+ISimfVFS,Cancel,ISimfVFS::Cancel()
+ISimfVFS,Enable,ISimfVFS::Enable()
+ISimfVFS,Release,ISimfVFS::Release()
+ISimfVFS,ISimfVFS,ISimfVFS::ISimfVFS()
+ISimfVFS,ISimfVFS,ISimfVFS::ISimfVFS()
+ISimfVFS,~ISimfVFS,ISimfVFS::~ISimfVFS()
+ISimfVFS,~ISimfVFS,ISimfVFS::~ISimfVFS()
+ISimfVFS,~ISimfVFS,ISimfVFS::~ISimfVFS()
+ISimfBlob,AssignStatic,"ISimfBlob::AssignStatic(void const*, unsigned int)"
+ISimfBlob,GetInterface,"ISimfBlob::GetInterface(void**, IAdmetaUnknown*)"
+ISimfBlob,QueryInterface,"ISimfBlob::QueryInterface(void**, char const*)"
+ISimfBlob,Load,ISimfBlob::Load(char const*)
+ISimfBlob,Clear,ISimfBlob::Clear()
+ISimfBlob,AddRef,ISimfBlob::AddRef()
+ISimfBlob,Assign,"ISimfBlob::Assign(void const*, unsigned int)"
+ISimfBlob,Resize,ISimfBlob::Resize(unsigned int)
+ISimfBlob,Release,ISimfBlob::Release()
+ISimfBlob,ISimfBlob,ISimfBlob::ISimfBlob()
+ISimfBlob,ISimfBlob,ISimfBlob::ISimfBlob()
+ISimfBlob,~ISimfBlob,ISimfBlob::~ISimfBlob()
+ISimfBlob,~ISimfBlob,ISimfBlob::~ISimfBlob()
+ISimfBlob,~ISimfBlob,ISimfBlob::~ISimfBlob()
+ISimfFile,WakeDevice,ISimfFile::WakeDevice()
+ISimfFile,GetDuration,ISimfFile::GetDuration()
+ISimfFile,GetInterface,"ISimfFile::GetInterface(void**, IAdmetaUnknown*)"
+ISimfFile,GetCacheHints,ISimfFile::GetCacheHints(AdmetaFileCacheHints&)
+ISimfFile,GetContentType,ISimfFile::GetContentType()
+ISimfFile,QueryInterface,"ISimfFile::QueryInterface(void**, char const*)"
+ISimfFile,Open,ISimfFile::Open()
+ISimfFile,Read,"ISimfFile::Read(void*, unsigned long long, unsigned int, unsigned int*)"
+ISimfFile,Close,ISimfFile::Close()
+ISimfFile,Flush,ISimfFile::Flush()
+ISimfFile,Write,"ISimfFile::Write(void const*, unsigned long long, unsigned int, unsigned int*)"
+ISimfFile,AddRef,ISimfFile::AddRef()
+ISimfFile,Cancel,ISimfFile::Cancel()
+ISimfFile,Enable,ISimfFile::Enable()
+ISimfFile,GetURL,ISimfFile::GetURL()
+ISimfFile,GetCaps,ISimfFile::GetCaps()
+ISimfFile,GetSize,ISimfFile::GetSize()
+ISimfFile,GetType,ISimfFile::GetType()
+ISimfFile,Release,ISimfFile::Release()
+ISimfFile,SetSize,ISimfFile::SetSize(unsigned long long)
+ISimfFile,Reconnect,ISimfFile::Reconnect(char const*)
+ISimfFile,ISimfFile,ISimfFile::ISimfFile()
+ISimfFile,ISimfFile,ISimfFile::ISimfFile()
+ISimfFile,~ISimfFile,ISimfFile::~ISimfFile()
+ISimfFile,~ISimfFile,ISimfFile::~ISimfFile()
+ISimfFile,~ISimfFile,ISimfFile::~ISimfFile()
+ISimfUTF8,GetInterface,"ISimfUTF8::GetInterface(void**, IAdmetaUnknown*)"
+ISimfUTF8,QueryInterface,"ISimfUTF8::QueryInterface(void**, char const*)"
+ISimfUTF8,FormatMediaType,ISimfUTF8::FormatMediaType(AdmetaMediaType const*)
+ISimfUTF8,SetURLParameter,"ISimfUTF8::SetURLParameter(char const*, char const*)"
+ISimfUTF8,szUtf8TempBuffer,ISimfUTF8::szUtf8TempBuffer
+ISimfUTF8,Clear,ISimfUTF8::Clear()
+ISimfUTF8,AddRef,ISimfUTF8::AddRef()
+ISimfUTF8,Assign,"ISimfUTF8::Assign(char const*, int)"
+ISimfUTF8,Format,"ISimfUTF8::Format(char const*, ...)"
+ISimfUTF8,Release,ISimfUTF8::Release()
+ISimfUTF8,ISimfUTF8,ISimfUTF8::ISimfUTF8()
+ISimfUTF8,ISimfUTF8,ISimfUTF8::ISimfUTF8()
+ISimfUTF8,~ISimfUTF8,ISimfUTF8::~ISimfUTF8()
+ISimfUTF8,~ISimfUTF8,ISimfUTF8::~ISimfUTF8()
+ISimfUTF8,~ISimfUTF8,ISimfUTF8::~ISimfUTF8()
+SimfMedia,Singleton,"SimfMedia::Singleton<SimfEngine::SimfConfig, std::__1::mutex>::mutex"
+SimfMedia,Singleton,"SimfMedia::Singleton<SimfEngine::SimfConfig, std::__1::mutex>::instance"
+SimfMedia,Singleton,"SimfMedia::Singleton<SimfEngine::SimfDataPort, std::__1::recursive_mutex>::mutex"
+SimfMedia,Singleton,"SimfMedia::Singleton<SimfEngine::SimfDataPort, std::__1::recursive_mutex>::instance"
+SimfMedia,Singleton,"SimfMedia::Singleton<SimfEngine::SimfTransport, std::__1::recursive_mutex>::mutex"
+SimfMedia,Singleton,"SimfMedia::Singleton<SimfEngine::SimfTransport, std::__1::recursive_mutex>::instance"
+SimfMedia,Singleton,"SimfMedia::Singleton<SimfApple::SimfIAP, std::__1::mutex>::mutex"
+SimfMedia,Singleton,"SimfMedia::Singleton<SimfApple::SimfIAP, std::__1::mutex>::instance"
+ISimfMetapool,GetItemCount,ISimfMetapool::GetItemCount() const
+ISimfMetapool,Find,"ISimfMetapool::Find(char const*, ADMETA_METATYPE, ADMETA_METALANG, AdmetaMetaAttributes&) const"
+ISimfMetapool,Find,"ISimfMetapool::Find(char const*, ADMETA_METATYPE, ADMETA_METALANG, unsigned int, unsigned int, AdmetaMetaAttributes&) const"
+ISimfMetapool,Read,"ISimfMetapool::Read(void*, unsigned int, unsigned int, unsigned int) const"
+ISimfMetapool,GetBlob,"ISimfMetapool::GetBlob(char const*, ADMETA_METATYPE, unsigned int, unsigned int, IAdmetaBlob**) const"
+ISimfMetapool,GetItem,"ISimfMetapool::GetItem(unsigned int, AdmetaMetaAttributes&) const"
+ISimfMetapool,GetText,"ISimfMetapool::GetText(char const*, ADMETA_METALANG, unsigned int, unsigned int, IAdmetaUTF8**) const"
+ISimfMetapool,GetCursor,"ISimfMetapool::GetCursor(char const*, ADMETA_METATYPE, ADMETA_METALANG, unsigned int, unsigned int, IAdmetaMetapoolCursor**) const"
+ISimfMetapool,GetUint32,"ISimfMetapool::GetUint32(char const*, unsigned int, unsigned int, unsigned int*) const"
+ISimfMetapool,GetUint64,"ISimfMetapool::GetUint64(char const*, unsigned int, unsigned int, unsigned long long*) const"
+ISimfBlob,Ptr,ISimfBlob::Ptr() const
+ISimfBlob,Bytes,ISimfBlob::Bytes() const
+ISimfBlob,Crc32,ISimfBlob::Crc32() const
+ISimfUTF8,GetURLParameter,"ISimfUTF8::GetURLParameter(char const*, IAdmetaUTF8**) const"
+ISimfUTF8,Cmp,ISimfUTF8::Cmp(char const*) const
+ISimfUTF8,Ptr,ISimfUTF8::Ptr() const
+ISimfUTF8,Atoi,ISimfUTF8::Atoi() const
+ISimfUTF8,Cmpi,ISimfUTF8::Cmpi(char const*) const
+ISimfUTF8,Cmpn,"ISimfUTF8::Cmpn(char const*, int) const"
+ISimfUTF8,Ptrz,ISimfUTF8::Ptrz() const
+ISimfUTF8,Bytes,ISimfUTF8::Bytes() const
+ISimfUTF8,Chars,ISimfUTF8::Chars() const
+ISimfUTF8,Cmpni,"ISimfUTF8::Cmpni(char const*, int) const"
+ISimfUTF8,Atoi64,ISimfUTF8::Atoi64() const

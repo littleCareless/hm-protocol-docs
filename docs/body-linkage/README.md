@@ -1,0 +1,26 @@
+> 仅适用于 T3113C / DL3N 230717。本机自有车机研究记录。刷机和签名操作均未在公开环境验证，操作风险由使用者承担。
+
+# 车身与仪表
+
+- [docs/50_body_linkage/联动矩阵与覆盖度.md](../../docs/50_body_linkage/%E8%81%94%E5%8A%A8%E7%9F%A9%E9%98%B5%E4%B8%8E%E8%A6%86%E7%9B%96%E5%BA%A6.md)
+- [docs/50_body_linkage/车身联动与隧道模式.md](../../docs/50_body_linkage/%E8%BD%A6%E8%BA%AB%E8%81%94%E5%8A%A8%E4%B8%8E%E9%9A%A7%E9%81%93%E6%A8%A1%E5%BC%8F.md)
+- [docs/60_takeover/车身功能开发切入点清单.md](../../docs/60_takeover/%E8%BD%A6%E8%BA%AB%E5%8A%9F%E8%83%BD%E5%BC%80%E5%8F%91%E5%88%87%E5%85%A5%E7%82%B9%E6%B8%85%E5%8D%95.md)
+- [docs/80_swc/方向盘按键与Siri触发.md](../../docs/80_swc/%E6%96%B9%E5%90%91%E7%9B%98%E6%8C%89%E9%94%AE%E4%B8%8ESiri%E8%A7%A6%E5%8F%91.md)
+- [docs/90_tables/can_cluster_props.csv](../../docs/90_tables/can_cluster_props.csv)
+- [docs/CLUSTER_MAPPING_3SOURCES.md](../../docs/CLUSTER_MAPPING_3SOURCES.md)
+- [docs/f118_hvac_protocol/原厂空调读取协议二次识别.md](../../docs/f118_hvac_protocol/%E5%8E%9F%E5%8E%82%E7%A9%BA%E8%B0%83%E8%AF%BB%E5%8F%96%E5%8D%8F%E8%AE%AE%E4%BA%8C%E6%AC%A1%E8%AF%86%E5%88%AB.md)
+- [docs/f122_cluster_video/全景高低配与仪表投屏链路.md](../../docs/f122_cluster_video/%E5%85%A8%E6%99%AF%E9%AB%98%E4%BD%8E%E9%85%8D%E4%B8%8E%E4%BB%AA%E8%A1%A8%E6%8A%95%E5%B1%8F%E9%93%BE%E8%B7%AF.md)
+- [docs/f12_body/body_controls.csv](../../docs/f12_body/body_controls.csv)
+- [docs/f12_body/body_status.csv](../../docs/f12_body/body_status.csv)
+- [docs/f131_cluster_theme/仪表主题切换协议.md](../../docs/f131_cluster_theme/%E4%BB%AA%E8%A1%A8%E4%B8%BB%E9%A2%98%E5%88%87%E6%8D%A2%E5%8D%8F%E8%AE%AE.md)
+- [docs/f13_hvac/hvac_controls.csv](../../docs/f13_hvac/hvac_controls.csv)
+- [docs/f141_cluster_video_check/仪表影像接入核查_复核与补充.md](../../docs/f141_cluster_video_check/%E4%BB%AA%E8%A1%A8%E5%BD%B1%E5%83%8F%E6%8E%A5%E5%85%A5%E6%A0%B8%E6%9F%A5_%E5%A4%8D%E6%A0%B8%E4%B8%8E%E8%A1%A5%E5%85%85.md)
+- [docs/f25_swc_keys/方向盘按键接收指南.md](../../docs/f25_swc_keys/%E6%96%B9%E5%90%91%E7%9B%98%E6%8C%89%E9%94%AE%E6%8E%A5%E6%94%B6%E6%8C%87%E5%8D%97.md)
+- [docs/f2_swc_siri/README.md](../../docs/f2_swc_siri/README.md)
+- [docs/f2_swc_siri/TAKEOVER.md](../../docs/f2_swc_siri/TAKEOVER.md)
+- [docs/f2_swc_siri/protocol.csv](../../docs/f2_swc_siri/protocol.csv)
+- [docs/f41_cluster_verify/cluster_props_verify.csv](../../docs/f41_cluster_verify/cluster_props_verify.csv)
+- [docs/f41_cluster_verify/仪表域交叉验证.md](../../docs/f41_cluster_verify/%E4%BB%AA%E8%A1%A8%E5%9F%9F%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81.md)
+- [docs/f42_hvac_audio/hvac_audio_consts.csv](../../docs/f42_hvac_audio/hvac_audio_consts.csv)
+- [docs/f72_swc_full/方控全量清单.md](../../docs/f72_swc_full/%E6%96%B9%E6%8E%A7%E5%85%A8%E9%87%8F%E6%B8%85%E5%8D%95.md)
+- [docs/f84_cluster_distance_rate/仪表距离刷新频率.md](../../docs/f84_cluster_distance_rate/%E4%BB%AA%E8%A1%A8%E8%B7%9D%E7%A6%BB%E5%88%B7%E6%96%B0%E9%A2%91%E7%8E%87.md)

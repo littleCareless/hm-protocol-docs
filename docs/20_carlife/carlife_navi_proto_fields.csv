@@ -1,0 +1,7 @@
+field_number,field,meaning
+1,ACTION,更新动作（0无效/1显示/2更新/3隐藏）
+2,NEXTTURN,转向类型（CL_NAVI_GUIDING_TYPE_e 序号）
+3,ROADNAME,路名（UTF-8 字符串）
+4,TOTALDISTANCE,全程距离（米）
+5,REMAINDISTANCE,剩余距离（米）
+6,TURNICONDATA,转向图标位图数据（bytes）

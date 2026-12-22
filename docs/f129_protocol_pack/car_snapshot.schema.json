@@ -1,0 +1,85 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "HumaxCarSnapshot",
+ "type": "object",
+ "required": [
+  "ts"
+ ],
+ "properties": {
+  "ts": {
+   "type": "integer",
+   "description": "毫秒时间戳"
+  },
+  "speed_kph": {
+   "type": "number",
+   "minimum": 0
+  },
+  "gear": {
+   "enum": [
+    "P",
+    "R",
+    "N",
+    "D",
+    "UNKNOWN"
+   ]
+  },
+  "odometer_km": {
+   "type": "number"
+  },
+  "rpm": {
+   "type": "number",
+   "minimum": 0
+  },
+  "range_km": {
+   "type": "integer",
+   "minimum": -1
+  },
+  "fuel_pct": {
+   "type": "number",
+   "minimum": -1,
+   "maximum": 100
+  },
+  "turn": {
+   "enum": [
+    "none",
+    "left",
+    "right"
+   ]
+  },
+  "doors": {
+   "type": "object",
+   "properties": {
+    "fl": {
+     "type": "boolean"
+    },
+    "fr": {
+     "type": "boolean"
+    },
+    "rl": {
+     "type": "boolean"
+    },
+    "rr": {
+     "type": "boolean"
+    }
+   }
+  },
+  "epb": {
+   "type": "boolean"
+  },
+  "auto_hold": {
+   "type": "boolean"
+  },
+  "night": {
+   "type": "boolean"
+  },
+  "wiper": {
+   "type": "integer"
+  },
+  "steering_deg": {
+   "type": "number"
+  },
+  "sunroof_open": {
+   "type": "boolean"
+  }
+ }
+}

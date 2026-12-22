@@ -1,0 +1,17 @@
+bus,用途,增益min(mB),增益max(mB),默认(mB),步进(mB),依据
+bus0_media_out,媒体,-3200,1300,0,100,audio_policy_configuration.xml
+bus1_navigation_out,导航,-3200,1300,0,100,同上
+bus2_voice_command_out,语音指令/助手,-3200,1300,0,100,同上
+bus3_call_ring_out,来电铃声,-3200,1300,0,100,同上
+bus4_call_out,通话,-3200,1300,0,100,同上
+bus5_alarm_out,报警,-3200,1300,0,100,同上
+bus6_notification_out,通知,-3200,1300,0,100,同上
+bus7_system_sound_out,系统音,-3200,1300,0,100,同上
+bus8_bluetooth_out,蓝牙,-3200,1300,0,100,同上
+bus9_emergency_call_out,紧急呼叫,-3200,1300,0,100,同上
+bus0_mic,麦克风输入,-3200,1300,0,100,同上
+bus1_audio_patch_test_in,patch测试,-3200,1300,0,100,同上
+bus2_audio_patch_fm_radio,FM补丁口,-3200,1300,0,100,同上
+bus3_audio_patch_am_radio,AM补丁口,-3200,1300,0,100,同上
+bus4_audio_patch_bt_call,蓝牙通话补丁口,-3200,1300,0,100,同上
+bus5_audio_patch_sos_call,SOS补丁口,-3200,1300,0,100,同上

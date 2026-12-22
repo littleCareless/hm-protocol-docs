@@ -1,0 +1,191 @@
+方法,返回,参数
+IsWidgetControlDisable,boolean,
+accOffOn,void,boolean z
+addMediaDataChangedListener,void,MediaDataChangedListener mediaDataChangedListener
+avOffOn,void,boolean z
+canOsdMessage,boolean,
+cancelCopyHideDelete,void,
+changeMediaPosition,void,int i
+changeMediaPositionDirectly,void,int i
+changeRepeatMode,void,
+checkHomePackageForeground,boolean,
+checkMediaPackageForeground,boolean,
+createCategoryAlbumMediaList,List<MediaData>,String str
+createCategoryArtistMediaList,List<MediaData>,"String str, String str2"
+createMediaList,List<MediaData>,String str
+getAvMode,boolean,
+getCurrentAudioFocusState,int,
+getCurrentForegroundUserId,int,
+getCurrentMediaDuration,int,
+getCurrentMediaIndex,int,"MediaData mediaData, List<MediaData> list"
+getCurrentMediaPosition,int,
+getCurrentPosition,int,
+getErrorStatus,boolean,
+getFirstMedia,String,"String str, boolean z, CustomThread customThread"
+getMediaDataChangedListener,boolean,
+getMediaDataToSkip,MediaData,
+getMediaDataWhenPaused,MediaData,
+getMediaFolderAllSet,HashSet<String>,
+getMediaListOnLastFirstMode,List<MediaData>,
+getMediaPlayerStatusListener,MediaPlayerStatusListener,
+getPinyinLib,PinyinLib,
+getStatePlaybackCompletion,boolean,
+getUsbMusicDataLodingState,MusicConstants.MediaServiceDataLoadingState,
+getUsbVolumeState,int,
+getgHandle,long,
+goHome,void,
+handleMessage,void,Message message
+hideFilesAndPlayNextMedia,boolean,String str
+hideOsdMessage,void,boolean z
+isAvOn,boolean,
+isCJK,boolean,String str
+isCallState,boolean,
+isCurrentMode,boolean,
+isCurrentPackageTop,boolean,
+isCurrentUser,boolean,
+isDoubleClick,boolean,
+isErrorOrBufferingStatus,boolean,
+isLastUsbVideoPlayMode,boolean,
+isMoreThanFiveSecondsPlayed,boolean,
+isMuteState,boolean,
+isNeedToPlayFirstMedia,boolean,
+isNeededDisplayingTitleOnOSD,boolean,
+isPausedMusic,boolean,
+isPlayingMediaFromFF,boolean,
+isPlayingMediaFromRW,boolean,
+isPlayingMusic,boolean,
+isPowerOn,boolean,
+isReleasedMuteBeforePlayMedia,boolean,
+isStartedLastMode,boolean,
+isStartedPlayingMediaService,boolean,
+isStateBetweenMountedAndFirstPlay,boolean,
+isStoppedActivity,boolean,
+isVrScreen,boolean,
+isWidgetOnHome,boolean,
+logVolume,void,String str
+makeLastPlayedMedaData,MediaData,boolean z
+makePreMediaData,void,String str
+needToStopScheduleSeekbarUpdate,boolean,
+onAudioFocusChange,void,int i
+onBind,IBinder,Intent intent
+onChange,void,boolean z
+onCommonError,void,"MediaPlayer mediaPlayer, int i, int i2"
+onCompletion,void,MediaPlayer mediaPlayer
+onCompletionCommon,void,MediaPlayer mediaPlayer
+onCreate,void,
+onDestroy,void,
+onDiskDestroyed,void,DiskInfo diskInfo
+onDiskScanned,void,"DiskInfo diskInfo, int i"
+onError,boolean,"MediaPlayer mediaPlayer, int i, int i2"
+onFinish,void,"int i, String str"
+onInfo,boolean,"MediaPlayer mediaPlayer, int i, int i2"
+onInfoCommon,boolean,"MediaPlayer mediaPlayer, int i, int i2"
+onMakeFolderListFinished,void,
+onModeChanged,void,int i
+onPositionChanged,void,int i
+onPrepared,void,MediaPlayer mediaPlayer
+onPreparedCommon,void,MediaPlayer mediaPlayer
+onReceive,void,"Context context, Intent intent"
+onScannerFinished,void,
+onSeekComplete,void,MediaPlayer mediaPlayer
+onStartCommand,int,"Intent intent, int i, int i2"
+onStorageStateChanged,void,"String str, String str2, String str3"
+onTimedText,void,"MediaPlayer mediaPlayer, TimedText timedText"
+onUsbMassStorageConnectionChanged,void,boolean z
+onVolumeForgotten,void,String str
+onVolumeRecordChanged,void,VolumeRecord volumeRecord
+onVolumeStateChanged,void,"VolumeInfo volumeInfo, int i, int i2"
+pause,void,
+pauseMediaPlayer,void,
+pauseMediaPlayerImple,void,
+playCurrentMediaItem,void,
+playLastSong,boolean,"MediaData mediaData, boolean z"
+playMediaPlayer,void,
+playMusicImple,void,MediaData mediaData
+playSongInFolder,void,"String str, String str2"
+playSongWithAlbum,void,"MusicState.PlayMode playMode, String str, String str2, String str3, String str4"
+playSongWithArtist,void,"MusicState.PlayMode playMode, String str, String str2, String str3, String str4, String str5, String str6"
+playSongWithSongs,void,"String str, String str2, boolean z"
+powerOffOn,void,boolean z
+preLoadMediaData,void,boolean z
+releaseMute,void,
+removeFilesAndPlayNextMedia,boolean,String str
+removeMediaDB,void,"String str, int i"
+removeMediaDataChangedListener,void,MediaDataChangedListener mediaDataChangedListener
+renderSubtitle,void,String str
+requestChangeMediaPosition,void,"int i, int i2"
+requestChangeUsbWidget,void,
+requestMakeFolderList,void,int i
+requestPlayMedia,void,MediaData mediaData
+requestPlayNextMusic,void,
+requestPlayNextMusicByOnCompleteListener,void,int i
+requestPlayNextMusicFromErrorState,void,int i
+requestPlayPreviousMusic,void,
+requestSVR,void,boolean z
+requestSetBlueLinkCall,void,boolean z
+requestSetMediaFolderAllSet,void,HashSet<String> hashSet
+requestSetSosCall,void,boolean z
+requestStartMediaPlayService,void,
+requestToChangeMode,void,
+requestToggleMedia,void,
+requestUpdatePosition,void,
+requestUsbAttached,void,
+resetMediaplayer,void,
+resumeMedia,void,
+resumeMediaWithRequestAudioFocus,void,
+run,void,
+saveLastMusic,void,
+sendBroadcastToUsbWidget,void,boolean z
+sendFinishListCopyActivity,void,
+sendMessageToOSD,void,"String str, String str2, boolean z, boolean z2"
+sendMusicInfoMessageToOSD,void,"String str, String str2"
+sendUpdateNowPlayingInListActivity,void,
+setCurrentPosition,void,int i
+setErrorStatus,void,boolean z
+setFirstPlay,void,boolean z
+setIGNState,void,int i
+setLastUsbVideoPlayMode,void,boolean z
+setListActivityHandler,void,ListActivity.ListActivityHandler listActivityHandler
+setMediaDataToSkip,void,int i
+setMediaDataWhenPaused,void,MediaData mediaData
+setMediaFolderAllSet,void,HashSet<String> hashSet
+setMute,void,boolean z
+setMuteState,void,boolean z
+setNeedToPlayFirstMedia,void,boolean z
+setNeededDisplayingTitleOnOSD,void,boolean z
+setPlayingMediaFromFF,void,boolean z
+setPlayingMediaFromRW,void,boolean z
+setPlayingMusic,void,boolean z
+setReleasedMuteBeforePlayMedia,void,boolean z
+setSongItemList,<T> void,List<T> list
+setStartedLastMode,void,boolean z
+setStartedPlayingMediaService,void,boolean z
+setStateBetweenMountedAndFirstPlay,void,boolean z
+setStatePlaybackCompletion,void,boolean z
+setStoppedActivity,void,boolean z
+setUpdatedAvStatus,void,boolean z
+setUpdatedIgnitionState,void,boolean z
+setUpdatedPowerStatus,void,boolean z
+setUsbMusicDataLoadingState,void,MusicConstants.MediaServiceDataLoadingState mediaServiceDataLoadingState
+setUsbUpdateStarted,void,boolean z
+setUsbVolumeState,void,int i
+setVrScreen,void,boolean z
+setWidgetControlDisable,void,boolean z
+skipQueuePosition,boolean,"int i, boolean z"
+startMediaPlayer,void,
+startMediaPlayerImple,void,
+stopMediaPlayer,void,
+stopScheduleSeekbarUpdate,void,
+syncLastUsbListWithVideoApp,void,String str
+tryToGetAudioFocus,boolean,
+updateAllUI,void,
+updateMediaData,void,MediaData mediaData
+updateMediaDataList,void,List<MediaData> list
+updateMediaDataListFromPlayLastMediaThread,void,List<MediaData> list
+updateMediaDataListImple,void,List<MediaData> list
+updateMediaListWithNewDB,void,
+updatePlaybackStatus,void,int i
+updateUiPositionWithMuteStatePosition,void,
+updateUsbIdInLastUsbList,void,
+usbMounted,void,String str
+usbUnmounted,void,

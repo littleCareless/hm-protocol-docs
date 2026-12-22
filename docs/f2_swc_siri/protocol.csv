@@ -1,0 +1,21 @@
+类别,标识,值,含义,依据
+键值,KEYCODE_VOICE_ASSIST,231,语音助手,KeyConstraints.mAllKeyCodes
+键值,KEYCODE_MEDIA_STEP_FORWARD,274,下一曲,同上
+键值,KEYCODE_MEDIA_STEP_BACKWARD,275,上一曲,同上
+键值,KEYCODE_MEDIA_PLAY_PAUSE类,166/167,播放暂停,同上
+键值,KEYCODE_CALL / ENDCALL,5 / 6,接听 / 挂断,KeyConstraints
+键值,KEYCODE_VOLUME_UP/DOWN,24 / 25,音量,同上
+键值,KEYCODE_VOLUME_MUTE,164,静音,同上
+键值,KEYCODE_BUTTON_MODE,110,模式,同上
+键值,KEYCODE_MEDIA_REWIND类,91,快退,同上
+键值,KEYCODE_MEDIA_PREVIOUS类,165,上一首,同上
+键值,KEYCODE_HOME / POWER,3 / 26,Home / 电源,同上
+广播,android.intent.action.GLOBAL_BUTTON,-,SWC 显式广播,GlobalKeyBroadcater:155
+广播 extra,android.intent.extra.KEY_EVENT,-,KeyEvent 对象,同上
+元数据,com.humaxdigital.metadata.GLOBAL_KEYS,-,接收方 XML 声明,GlobalKeyBroadcater:31
+长按,FLAG_LONG_PRESS,128,800ms 后合成,KeyEventHandler:KEY_REPEAT_DETECT_TIME=800
+长按阈值,CarInputService LONG_PRESS_TIME_MS,1000,投影语音键判定,CarInputService:105
+投影 filter,PROJECTION short,1,短按语音键,CarProjectionService.hasFilter(1)
+投影 filter,PROJECTION long,2,长按语音键,CarProjectionService.hasFilter(2)
+兜底 intent,android.speech.action.VOICE_SEARCH_HANDS_FREE,-,两个 listener 都空时,CarInputService.launchDefaultVoiceAssistantHandler
+CarPlay HID,Consumer Page 0x0C / usage 0xCF,-,Voice Command(含 Siri),SimfIAP::SendHIDReport
