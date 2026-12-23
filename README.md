@@ -124,6 +124,7 @@ English summary — Selected notes on the T3113C head unit, with evidence labels
 - [docs/f52_simf_api/simf_internal_api.csv](docs/f52_simf_api/simf_internal_api.csv)
 - [docs/f215_baidu_cluster_verify/百度仪表映射冲突复核_方法清单与SIDE_STREET.md](docs/f215_baidu_cluster_verify/%E7%99%BE%E5%BA%A6%E4%BB%AA%E8%A1%A8%E6%98%A0%E5%B0%84%E5%86%B2%E7%AA%81%E5%A4%8D%E6%A0%B8_%E6%96%B9%E6%B3%95%E6%B8%85%E5%8D%95%E4%B8%8ESIDE_STREET.md)
 - [docs/f216_driveplay_next4/DrivePlay_v32后续四项调研.md](docs/f216_driveplay_next4/DrivePlay_v32%E5%90%8E%E7%BB%AD%E5%9B%9B%E9%A1%B9%E8%B0%83%E7%A0%94.md)
+- [docs/f221_adb_usb_role/ADB_USB状态切换深度调查.md](docs/f221_adb_usb_role/ADB_USB%E7%8A%B6%E6%80%81%E5%88%87%E6%8D%A2%E6%B7%B1%E5%BA%A6%E8%B0%83%E6%9F%A5.md)
 - [f218 仪表显示与 VHAL 通道复核](docs/f218_cluster_vhal/README.md)
 - [f219 目的地文字队列与 DL3C 仪表信号](docs/f219_cluster_transport/README.md)
 - [f220 仪表推送库、MICOM 通信边界与驻车验证](docs/f220_cluster_library/README.md)
