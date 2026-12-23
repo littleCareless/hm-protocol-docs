@@ -2,6 +2,11 @@
 
 # f221 · ADB / USB 状态切换 深度调查（T3113C / DL3N 230717）
 
+> **取证基线（2026-12-23 起）**：三阶段包 `HM-GEN5W-5.2.2-DL3N.CHN.SOP.T.V1.0.230717-DL3N-T3113C-RELEASE/stage-3/dl3n-t3113c_update_custom.suf`
+> （sha256 `e6f9c43a29421494aa70788c8a081957543ebc2e4a276c90cd0165c145b247ec`，1,017,750,765 B，14 成员）→ 解包 `<STAGE3_UNPACK>/`
+> （`vendor.img` sha256 `860768de569f9d569e91e645596405ae1230ba124bac01560e16545f6c841d67`，`system.img` 1,610,612,736 B）。
+> 此前本报告引用的 `<VENDOR_TREE>/*` 是**原厂**镜像（原厂 `vendor.img` sha256 `28a8026d…`）；**两镜像 `build.prop:133` 同为 `ro.adb.secure=1`**，结论一致。
+> 来源路径：`<STAGE3_RELEASE_DIR>`（stage-1/2/3 齐全）。
 > 对象：为「ADB / USB 状态切换 App」做可行性摸底。基线文档已有 f194（ADB 开关）、f195/f196（USB 模式）、f204（固件里开 ADB）、f69（USB 网卡 adb）、f70（授权弹窗）、f157。
 > 本轮**新增**的是：USB 控制器 DTB 级证据（3 个 controller、无 dr_mode 属性）、adbd 里 `persist.vendor.humax.debug` 这条厂商钩子、`sys.usb.config` 完整触发段清单、以及 App 权限/签名可行性矩阵。
 > **结论先行**：**“单 OTG 口 host↔device 物理互斥”成立**（同一 `11980000.dwc_otg`，`drdmode` host|device 二选一，`vendor.usb.mode` 单一开关）；**adb over TCP(5555) 本来就开着**（init.humax.rc `on boot` 就 set），只卡 `ro.adb.secure=1`；**一切“切”都是写属性**（`sys.usb.config` / `vendor.usb.mode`），**不需要 root 的路径只有 settings 的 `adb_enabled`**。
@@ -16,7 +21,7 @@
 | 有没有 `dr_mode` 属性 | **没有**。DTB 无 dr_mode / usb-role-switch / extcon / typec 节点；角色由 **sysfs `drdmode` 字符串**在运行时写 | 同 DTS（grep = 0）；`init.tcc803x.usb.rc:121-133` |
 | gadget 框架 | **configfs**（`/config/usb_gadget/g1`），非 legacy（`/sys/class/android_usb/android0` 的旧 rc 段仍在但 `sys.usb.configfs` 被设 1 → 不走） | `init.tcc803x.usb.rc:3-50`；`init.usb.rc`/`init.usb.configfs.rc` 两个都 import（init.rc:8,11） |
 | adbd | `/system/bin/adbd` **1,284,912 B**，静态 ARM，**not stripped**，唯一 humax 字符串 **`persist.vendor.humax.debug`** | adbd xref: `adbd_main` 0xbd52（`add r1,pc`）→ GetProperty 该键 → 若 ="1" → 走一个 log 分支（打印 `ro_secure : '` 等） |
-| 默认值 | `ro.adb.secure=1`（vendor build.prop:133）· `persist.sys.usb.config=host`（vendor default.prop:5）· `persist.service.adb.enable=1` · `service.adb.tcp.port=5555`（init.humax.rc:3）· `ro.debuggable=1`（system/etc/prop.default:8）· `ro.build.type=userdebug`（system/build.prop:17） | 见§2 |
+| 默认值 | `ro.adb.secure=1`（三阶段 vendor build.prop:133，同原厂）· `persist.sys.usb.config=host`（vendor default.prop:5）· `persist.service.adb.enable=1` · `service.adb.tcp.port=5555`（init.humax.rc:3）· `ro.debuggable=1`（system/etc/prop.default:8）· `ro.build.type=userdebug`（system/build.prop:17） | 见§2 |
 | adb 默认能不能用 | **不能**：`ro.adb.secure=1` + HmxSystemUI 无授权弹窗（f70）→ 永远 unauthorized | f70 |
 | USB 口默认 | **host**（`sys.boot_completed=1` 时 `sys.usb.controller none` + `persist.sys.usb.config=host`）| init.tcc803x.usb.rc:44-51 |
 | host↔device 互斥？ | **是**（同一个控制器，`drdmode` host↔device 互斥；一次只有一个）| `init.tcc803x.usb.rc` §USB mode change 三条 |
@@ -84,9 +89,11 @@
 
 ### 2.3 属性默认值（逐个）
 
+> 以下取值取自 **三阶段包** `<STAGE3_UNPACK>/vendor.img`（sha256 `860768de…`）解出的 `/build.prop` / `/default.prop` 与 `/etc/init/*.rc`；与原厂 `<VENDOR_TREE>/*` 对照一致（`ro.adb.secure` 两镜像均为 1）。
+
 | 属性 | 值 | 文件/行 |
 |---|---:|---|
-| `ro.adb.secure` | **1** | `<VENDOR_TREE>/build.prop:133` |
+| `ro.adb.secure` | **1** | `<STAGE3_UNPACK>/vendor.img` → `/build.prop:133`（三阶段包，sha256 `860768de…`）；原厂 `<STOCK_VENDOR_IMG>` 同为 1 |
 | `persist.sys.usb.config` | **host** | `<VENDOR_TREE>/default.prop:5` |
 | `persist.service.adb.enable` | **1** | `<VENDOR_TREE>/default.prop:6` |
 | `service.adb.tcp.port` | **5555** | `<VENDOR_TREE>/etc/init/init.humax.rc:3`（`on boot` setprop）|
@@ -154,7 +161,7 @@ system 侧 `init.usb.rc` / `init.usb.configfs.rc` 是 AOSP 通用模板（`confi
 - 常量名 `SYSTEM_CMD_USB_POWER_ONOFF = 35`（`f43/tp_system_consts.csv:75`；另 `f38_sdk_consts/sdk_constants.csv:491 CarSystemManager`）
 - Java 接口：**`CarSystemManager.requestUSBPowerOnOff(...)`**（`f17_system/系统与车联网接口.md:14`，55 方法里）
 - 底层属性：`VENDOR_SYSTEM_CMD` = **561031173**（`0x2170A805`）；system event `VENDOR_SYSTEM_EVENT` = 561029126（`0x2170A006`）（f43 §2.1）
-- 枚举 `VendorSystemId.ID_CMD_USB_POWER_ONOFF = 0x23 = 35`（`<BaiduAdapterService_out>/smali/.../VendorSystemId.smali:49`）
+- 枚举 `VendorSystemId.ID_CMD_USB_POWER_ONOFF = 0x23 = 35`（`<BaiduAdapterService_out>/.../VendorSystemId.smali:49`）
 - **谁在发**：本轮没找到任何 APK 调它（grep `requestUSBPowerOnOff` 返回 0 除文档）
 - **MCU 侧的动作**：命令名 `USB_POWER_ONOFF` + f43 表它标 "**USB 供电开关**"（f43 §2.3 危险命令）
   - 是断 VBUS 还是切 mux：**UNKNOWN**（无 MCU 固件对读）
@@ -187,7 +194,7 @@ system 侧 `init.usb.rc` / `init.usb.configfs.rc` 是 AOSP 通用模板（`confi
 
 | 目标 | 产物 | 位置 |
 |---|---|---|
-| DTB USB 节点 | `dwc_otg@11980000`/`dwc3@11B00000`/`ehci@11A00000`/`ohci@11A80000` 全节点原文（dr_mode 缺） | `<DTB_DTS>` 4558–4635（结论写入本文）|
+| DTB USB 节点 | `dwc_otg@11980000`/`dwc3@11B00000`/`ehci@11A00000`/`ohci@11A80000` 全节点原文（dr_mode 缺） | `<DTB_DTS>` 4558–4635（本次临时；结论写入本文）|
 | `init.tcc803x.usb.rc` 全 168 行 | 触发段 15+ 条（§2.5 表） | `<VENDOR_TREE>/etc/init/init.tcc803x.usb.rc` |
 | `init.humax.rc`（18 行）| `service.adb.tcp.port 5555`、adbd trigger | `<VENDOR_TREE>/etc/init/init.humax.rc` |
 | `init.usb.rc` / `init.usb.configfs.rc` | AOSP 模板（140 行各）| `<ROOT>/` |
@@ -293,16 +300,22 @@ system 侧 `init.usb.rc` / `init.usb.configfs.rc` 是 AOSP 通用模板（`confi
 ## 8. 复核命令（可重跑）
 
 ```bash
+# 0) 三阶段包解包（本报告取证基线）
+SRC="<STAGE3_SUF>"
+python3 tools/hmfw_build.py unpack "$SRC" -o <STAGE3_UNPACK>
+sha256sum <STAGE3_UNPACK>/vendor.img   # 860768de569f9d569e91e645596405ae1230ba124bac01560e16545f6c841d67
+D=/usr/local/opt/e2fsprogs/sbin/debugfs
+$D -R "cat /build.prop" <STAGE3_UNPACK>/vendor.img | sed -n 133p   # ro.adb.secure=1
+# 原厂对照（同值）
+$D -R "cat /build.prop" <STOCK_VENDOR_IMG> | sed -n 133p                          # ro.adb.secure=1
 # DTS
 dtc -I dtb -O dts <DTB_IMG> -o <DTB_DTS>
 grep -n "dwc_otg\|dwc3\|ehci" <DTB_DTS> | head
 grep -c "dr_mode" <DTB_DTS>     # 0
-# rc
-sed -n 1,168p <VENDOR_TREE>/etc/init/init.tcc803x.usb.rc
-cat <VENDOR_TREE>/etc/init/init.humax.rc
-# adbd
-strings -a <ROOT>/system/bin/adbd | grep -i humax   # persist.vendor.humax.debug
-strings -a <ROOT>/system/bin/adbd | grep DL3N        # 28.0.0 rc1-DL3N...
+# rc / adbd（同值，原厂/三阶段一致）
+$D -R "cat /etc/init/init.tcc803x.usb.rc" <STAGE3_UNPACK>/vendor.img | sed -n 1,168p
+$D -R "cat /etc/init/init.humax.rc" <STAGE3_UNPACK>/vendor.img
+$D -R "cat /system/bin/adbd" <STAGE3_UNPACK>/system.img | strings | grep -i humax
 # VendorSystemId
 grep -n USB_POWER <BaiduAdapterService_out>/.../VendorSystemId.smali
 ```
