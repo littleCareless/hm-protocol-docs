@@ -1,0 +1,27 @@
+模块,方式,目的,来源
+a2dp,mix,BT A2DP Out,a2dp output
+a2dp,mix,BT A2DP Headphones,a2dp output
+a2dp,mix,BT A2DP Speaker,a2dp output
+a2dp,mix,a2dp input,BT A2DP In
+primary,mix,bus0_media_out,mixport_bus0_media_out
+primary,mix,bus1_navigation_out,mixport_bus1_navigation_out
+primary,mix,bus2_voice_command_out,mixport_bus2_voice_command_out
+primary,mix,bus3_call_ring_out,mixport_bus3_call_ring_out
+primary,mix,bus4_call_out,mixport_bus4_call_out
+primary,mix,bus5_alarm_out,mixport_bus5_alarm_out
+primary,mix,bus6_notification_out,mixport_bus6_notification_out
+primary,mix,bus7_system_sound_out,mixport_bus7_system_sound_out
+primary,mix,bus8_bluetooth_out,mixport_bus8_bluetooth_out
+primary,mix,bus9_emergency_call_out,mixport_bus9_emergency_call_out
+primary,mix,primary input,"Built-In Mic,Built-In Back Mic"
+primary,mix,mixport_bus0_mic1_in,bus0_mic1_in
+primary,mix,mixport_audio_patch_in,bus1_audio_patch_test_in
+primary,mix,mixport_bus0_mic1_in,bus2_audio_patch_fm_radio
+primary,mix,mixport_bus0_mic1_in,bus3_audio_patch_am_radio
+primary,mix,mixport_bus0_mic1_in,bus4_audio_patch_bt_call
+primary,mix,mixport_bus0_mic1_in,bus5_audio_patch_sos_call
+r_submix,mix,Remote Submix Out,r_submix output
+r_submix,mix,r_submix input,Remote Submix In
+usb,mix,USB Host Out,usb_accessory output
+usb,mix,USB Device Out,usb_device output
+usb,mix,usb_device input,USB Device In

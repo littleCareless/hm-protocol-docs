@@ -1,0 +1,38 @@
+ID,名称,清理分支类型,类型关联包非投递证明,结论
+1156,ID_RX_CLU_HFNO,,,仪表接收表，服务未见对应接收分支
+1157,ID_TX_CLU_HFNO,8,,有清理分支，非导航标题被过滤
+1164,ID_RX_CLU_NAVI,,,仪表接收表，服务未见对应接收分支
+1167,ID_TX_CLU_IPOD,10,,有清理分支，非导航标题被过滤
+1168,ID_TX_CLU_USB,14/15/16/17,carlibtest / mymusic / myvideo / usbmusic / video,有清理分支，非导航标题被过滤
+1175,ID_RX_CLU_USB,,,仪表接收表，服务未见对应接收分支
+1178,ID_RX_CLU_IPOD,,,仪表接收表，服务未见对应接收分支
+1179,ID_TX_CLU_NAVI,12,baiduadapterservice / carlibtest,有清理分支，导航标题允许
+1246,ID_RX_CLU_HIMALAYA,,,仪表接收表，服务未见对应接收分支
+1247,ID_TX_CLU_HIMALAYA,23,ximalaya,有清理分支，非导航标题被过滤
+1252,ID_TX_CLU_QQ_MUSIC,13,carlibtest / qqmusic,有清理分支，非导航标题被过滤
+1253,ID_RX_CLU_QQ_MUSIC,,,仪表接收表，服务未见对应接收分支
+1254,ID_TX_CLU_KAOLA,11,carlibtest / kaolafm,有清理分支，非导航标题被过滤
+1255,ID_RX_CLU_KAOLA,,,仪表接收表，服务未见对应接收分支
+1256,ID_TX_CLU_FM,4/5/6,carlibtest / radio,有清理分支，频率另走专用属性
+1257,ID_RX_CLU_FM,,,仪表接收表，服务未见对应接收分支
+1260,ID_TX_CLU_BAIDU_MUSIC,0,,有清理分支，非导航标题被过滤
+1261,ID_RX_CLU_BAIDU_MUSIC,,,仪表接收表，服务未见对应接收分支
+1262,ID_TX_CLU_IBOX,9,,有清理分支，非导航标题被过滤
+1263,ID_RX_CLU_IBOX,,,仪表接收表，服务未见对应接收分支
+1264,ID_TX_CLU_CARLIFE,2,carlibtest / carlife,有清理分支，非导航标题被过滤
+1265,ID_RX_CLU_CARLIFE,,,仪表接收表，服务未见对应接收分支
+1266,ID_TX_CLU_CARPLAY,3,,有清理分支，非导航标题被过滤
+1267,ID_RX_CLU_CARPLAY,,,仪表接收表，服务未见对应接收分支
+1270,ID_TX_CLU_BT_SONG,1,carlibtest,有清理分支，非导航标题被过滤
+1271,ID_RX_CLU_BT_SONG,,,仪表接收表，服务未见对应接收分支
+1272,ID_TX_CLU_HFNAME,7,,有清理分支，非导航标题被过滤
+1273,ID_RX_CLU_HFNAME,,,仪表接收表，服务未见对应接收分支
+1278,ID_TX_CLU_WEATHER,20,setup,有清理分支，天气另走专用属性
+1279,ID_RX_CLU_WEATHER,,,仪表接收表，服务未见对应接收分支
+1536,ID_RX_EDT_DEV_DIAG_REQUEST,,,诊断或通用请求，非仪表内容
+1537,ID_TX_EDT_DEV_DIAG_RESPONSE,,,诊断或通用请求，非仪表内容
+1920,ID_RX_DIAG_REQUEST,,,诊断或通用请求，非仪表内容
+1928,ID_TX_DIAG_RESPONSE,,,诊断或通用请求，非仪表内容
+2015,ID_RX_ALL_REQUEST,,,诊断或通用请求，非仪表内容
+65537,ID_CTRL_DATA_SEND_DONE,,,发送完成控制常量
+65538,ID_MAX,,,范围上限

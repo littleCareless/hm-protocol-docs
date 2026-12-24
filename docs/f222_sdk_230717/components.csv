@@ -1,0 +1,8 @@
+包,序号,标记,标注字节
+micom,1,M4FW__,262144
+micom,2,R5UDFW,65536
+micom,3,R5FW0H,4096
+micom,4,R5FW0D,3145728
+micom,5,R5FW1H,4096
+micom,6,R5FW1D,3145728
+bootloader,1,A53UBL,1518080

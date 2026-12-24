@@ -1,0 +1,30 @@
+包,分类,记录数
+com.android.bluetooth,同类有其他方法候选,3
+com.android.bluetooth,重定位表项,2
+com.android.car,重定位表项,2
+com.android.se,重定位表项,2
+com.android.webview,WebView API28 下 isUsed 返回 false,6
+com.baidu.che.codriver,TurboNet 加载器依赖缺口,9
+com.baidu.che.codriver,初始化依赖缺失，调用点在try内,7
+com.baidu.che.codriver,同类有其他方法候选,2
+com.baidu.mapauto,初始化依赖缺失，调用点在try内,8
+com.baidu.mapauto,同类有其他方法候选,7
+com.google.android.car.kitchensink,重定位表项,2
+com.humax.android.hime,初始化依赖缺失，调用点在try内,1
+com.humax.android.hime,同类有其他方法候选,4
+com.humaxdigital.automotive.baiduadapterservice,重定位表项,2
+com.humaxdigital.automotive.carlibtest,同名库存在，无同类方法候选,5
+com.humaxdigital.automotive.carlibtest,重定位表项,2
+com.humaxdigital.automotive.kaolafm,同类有其他方法候选,1
+com.humaxdigital.automotive.maintenance,重定位表项,2
+com.humaxdigital.automotive.qqmusic,初始化依赖缺失，调用点在try内,1
+com.humaxdigital.automotive.qqmusic,组件清单和ELF导出匹配，实机加载未知,1
+com.humaxdigital.automotive.qqmusic,讯飞双份声明，初始化缺库,51
+com.humaxdigital.automotive.systemui,重定位表项,2
+com.humaxdigital.automotive.ximalaya,初始化依赖缺失，调用点在try内,3
+com.humaxdigital.car,重定位表项,2
+com.humaxdigital.carlife,同名库存在，无同类方法候选,2
+com.humaxdigital.carlife,同类有其他方法候选,3
+com.humaxdigital.carlife,重定位表项,2
+com.humaxdigital.dl3c.setup,同名库存在，无同类方法候选,5
+com.unicore.unicorecdt,同类有其他方法候选,1

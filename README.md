@@ -2,6 +2,8 @@
 
 # T3113C 车机协议研究 · 公开选编
 
+[230717 只读 SDK 与权限](docs/f222_sdk_230717/README.md) · [29 项固件调查](docs/f222_sdk_230717/survey.md) · [781 行信号表](docs/f222_sdk_230717/signals.csv) · [R5、回调与仪表](docs/f222_sdk_230717/events.md)
+
 [DrivePlay v32 目的地、预计到达时间与实车验证缺口](docs/driveplay-v32.md)
 
 [免责声明](DISCLAIMER.md) · [安全与隐私](SECURITY.md) · [贡献说明](CONTRIBUTING.md) · [许可](LICENSE)
