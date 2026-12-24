@@ -187,6 +187,8 @@ English summary — Selected notes on the T3113C head unit, with evidence labels
 
 ## [音频与媒体](docs/audio/README.md)
 
+- [原车旋钮、音源与 14 个音量组](docs/audio/volume-routing.md)
+
 - [docs/f24_audio_channels/声道与总线对照.md](docs/f24_audio_channels/%E5%A3%B0%E9%81%93%E4%B8%8E%E6%80%BB%E7%BA%BF%E5%AF%B9%E7%85%A7.md)
 - [docs/f29_media_control/MediaService_方法表.csv](docs/f29_media_control/MediaService_%E6%96%B9%E6%B3%95%E8%A1%A8.csv)
 - [docs/f29_media_control/USB媒体服务接口.md](docs/f29_media_control/USB%E5%AA%92%E4%BD%93%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%8F%A3.md)
