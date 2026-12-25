@@ -1,3 +1,7 @@
+## 2026-12-25 · 凯酷 230717 四大深度补盲（f223）
+
+新增 [f223 四大深度补盲专题](docs/f223_deep_audit_230717/README.md)，包含 4 篇深度分析报告与 11 张 CSV（1,823 行）：A7S 辅助系统（`hmx_protocol.so`）与 R5/A7S 运行日志机制、非 CAN IPC/`MW_DEBUG` 及 U17/B16 定案、318 条空映射 Rx 信号逐比特仿真与消费链、Android 旁路通道（`CarEx`/567 条厂商广播/580 项 Settings 与 SystemProperties/外设与硬键）。附 [离线交叉校验](scripts/check_f223.py)。实车数据待验证。
+
 ## 2026-12-24 · 凯酷 230717 固件与只读 SDK
 
 新增 [f222 调查与数据](docs/f222_sdk_230717/README.md)，包含 29 项调查、20 项待核问题及 12 张 CSV。补充独立 MICOM 包归属、异步接收、应用统计、仪表常量和信号台 0.1.0 至 0.1.1 权限变化。附 [离线交叉校验](scripts/check_f222.py)。实车数据待验证。

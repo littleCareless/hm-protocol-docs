@@ -1,0 +1,16 @@
+DI_IPC_MODULEID_e,模块枚举名,OCF,ScpMax,路由目标ProgramID,MW_MAIN_Init位掩码,DI_Init位掩码,DI导出符号数,PAL导出符号数,MW导出符号数,底层传输与设备节点,宿主HAL进程,关联VHAL属性与核心能力
+0,M_NONE,-,-,0 (P_NONE),-,-,0,0,0,无,无,保留占位值
+1,M_RADIO,0x03,0x9A,1 (P_RADIO),0x001 (bit0),0x001 (bit0),11,0,37,TCP 127.0.0.1:50001 -> DI_IPCS -> /dev/tcc_ipc_micom,broadcastradio@1.1-service,无VHAL映射；直连 BroadcastRadio HIDL（调谐/扫台/寻台/RDS/电台列表/天线供电/SAD）
+2,M_AUDIO,0x02,0x83,3 (P_VHAL),0x004 (bit2),0x004 (bit2),34,37,54,TCP 127.0.0.1:50001 -> DI_IPCS -> /dev/tcc_ipc_micom,vehicle@2.0-service 与 audio@2.0-service(audio.primary.tcc803x.so),0x2170A809/0x2170A010；DSP路由/音量/静音/EQ/Tone/Fader/Balance/SDVC/Ducking/QuietMode/按键音/AUX状态
+3,M_CAN,0x04,0xFF,3 (P_VHAL),0x002 (bit1),0x400 (bit10触发DI_MCP_Init)+DI_CAN_Init,7,25,18,TCP 127.0.0.1:50001 -> DI_IPCS -> /dev/tcc_ipc_micom,vehicle@2.0-service,全量 CAN 信号属性 + 0x2170A816/0x2170A017 (CAN_TP)；注：专题1主覆盖
+4,M_KEY,0x08,0xFF,3 (P_VHAL),0x008 (bit3),0x008 (bit3),2,0,2,TCP 127.0.0.1:50001 -> DI_IPCS -> /dev/tcc_ipc_micom,vehicle@2.0-service,0x11600A10 (HW_KEY_INPUT)；方向盘/面板实体按键事件上报与模拟注入
+5,M_NVM,0x0A,0xFF,5 (未映射/P_MAX),未启用(0x010),未启用(0x010),0,0,0,预留 IPC 路由槽位,无,DI_IPC_GetProgramIdByOcf 返回哨兵值 5 (未映射)；230717 固件未导出 DI_NVM/MW_NVM 符号
+6,M_TMS,0x13,0xA1,3 (P_VHAL),0x020 (bit5),0x020 (bit5),3,0,3,TCP 127.0.0.1:50001 -> DI_IPCS -> /dev/tcc_ipc_micom,vehicle@2.0-service,0x2170A803/0x2170A004；远程信息服务(Telematics/UVO/Modem)透传控制与事件通道
+7,M_BLE,0x11,0xA5,3 (P_VHAL),0x040 (bit6),0x040 (bit6),3,0,3,TCP 127.0.0.1:50001 -> DI_IPCS -> /dev/tcc_ipc_micom,vehicle@2.0-service,0x2170A801/0x2170A002；BLE 数字钥匙/低功耗蓝牙 MCU 侧控制与事件透传
+8,M_SYSTEM,0x00,0xFF,3 (P_VHAL),0x080 (bit7),0x080 (bit7),26,0,3,TCP 127.0.0.1:50001 -> DI_IPCS -> /dev/tcc_ipc_micom,vehicle@2.0-service,0x2170A805/0x2170A006、0x2140A020/21、0x2140B101..B11D、0x2170B107；RTC/VIN/版本/升级/看门狗/背光LUT/电源状态持久化
+9,M_CAMERA,0x12,0xFF,3 (P_VHAL),0x100 (bit8),0x100 (bit8),3,0,3,TCP 127.0.0.1:50001 -> DI_IPCS -> /dev/tcc_ipc_micom,vehicle@2.0-service,0x2170A807/0x2170A008；倒车/全景摄像头状态同步与 MCU 辅助控制（视频采集另有 /dev/vta libvca.so）
+10,M_POWER,0x0F,0xFF,3 (P_VHAL),0x200 (bit9),0x200 (bit9),3,0,3,TCP 127.0.0.1:50001 -> DI_IPCS -> /dev/tcc_ipc_micom,vehicle@2.0-service,0x11400409(IGN)、0x11400A02(WAKEUP)、0x16400B00(DOOR)、0x2140A018/19/1A、vendor.lcd.power(电压)
+11,M_CHMIME,0x14,0x03,3 (P_VHAL),随 MW_AUDIO_Init 隐式初始化,未列入 DI_Init（由 MW_AUDIO_Init 0xb91fc 调用 DI_CHIME_Init）,5,0,0,TCP 127.0.0.1:50001 -> DI_IPCS -> /dev/tcc_ipc_micom,vehicle@2.0-service 与 audio@2.0-service,无独立 VHAL 属性（由音频栈调用）；SCP 0x00=SetPas(倒车雷达PAS喇叭掩码1/2/4/8)、0x01=SetBeep、0x02=SetVibration
+12,M_TMD,0x15,0x01,3 (P_VHAL),0x400 (bit10),0x800 (bit11),4,0,3,双通道：/dev/ttyAMA4 (115200 8N1 raw) + /dev/tcc_ipc_micom (OCF 0x15),vehicle@2.0-service,0x21700004 (VENDOR_FACTORY_TMD)；产线工厂测试模式 UART 桥接与 MCU 透传
+13,M_DIAG,0x0E,0x00,3 (P_VHAL),随 MW_TMD (0x400) 联动,0x1000 (bit12),3,0,0 (由 MW_TMD 统一驱动),TCP 127.0.0.1:50001 -> DI_IPCS -> /dev/tcc_ipc_micom,vehicle@2.0-service,0x21700005 (VENDOR_DIAGNOSIS)；UDS/诊断服务帧收发（首字节=SCP，后续为载荷）
+-,IPC/MCP基础层,-,-,-,-,-,17 (DI_IPC 11+IPCS 3+IPCC 3)+3 (DI_MCP)+4 (DRV_IPC),0,7 (MW_MAIN)+4 (MW_DEBUG),/dev/tcc_ipc_micom + TCP 0.0.0.0:50001 + TCP 0.0.0.0:65000/65002,vehicle@2.0-service (IPCS Hub) / radio / audio,提供中心化 IPC 转发、MCU 校验帧收发（P_MCP_TX/RX_Task）及 MW_DEBUG 调试面

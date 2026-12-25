@@ -1,0 +1,96 @@
+﻿记录类别,名称或方向,地址或SCP_ID,大小或目标地址,分类,功能说明与数据结构,引用设备或协议路径,结论等级
+导出函数,_init,0x0000198c,0,生命周期,共享库初始化入口,-,已确认
+导出函数,humax_save_cam_fw,0x00001f6c,136,相机固件升级,将内存缓冲区写入 /usr/bin/firmware/camera_fw.bin,/usr/bin/firmware/camera_fw.bin,已确认
+导出函数,humax_pmap_get_cam_fw,0x00001ff4,236,相机固件升级,open(/dev/mem)+mmap64 映射物理地址并调用 humax_save_cam_fw,/dev/mem,已确认
+导出函数,humax_update_cam_fw,0x000020e0,300,相机固件升级,防重入后通过 system() 执行 camera_updater -m 1 -l <idx> -f <file>,camera_updater,已确认
+导出函数,humax_get_cam_fw_update_result,0x0000220c,948,相机固件升级,按 | 分隔解析 /var/volatile/camera-updater.log 返回 0x13/0x14/0x15,/var/volatile/camera-updater.log,已确认
+导出函数,protocol_svm_init_cal_mode,0x000025c0,28,SVM 视图/标定,新建 desc 并应用 desc_create_svm_calibration_init_view,-,已确认
+导出函数,protocol_svm_cal_mode_set,0x000025dc,44,SVM 视图/标定,设置标定相机索引并应用 desc_create_svm_calibration_view,-,已确认
+导出函数,protocol_svm_view_mode_set,0x00002608,352,SVM 视图/标定,根据模式 0..12 切换 rear(0-2)/front(3-7)/room_mirror(8)/bvm(9-12) 视图并触发 svm_modules_event(1000),-,已确认
+导出函数,protocol_rvm_view_mode_set,0x00002768,272,RVM 视图,设置 cam_viewmode，按模式 0..6 切换 cameraview/rear(1-3)/bvm(4-5)/room_mirror(6),-,已确认
+导出函数,protocol_sas_data_set,0x00002878,116,车辆传感器,解析 16 位有符号方向盘转角 (×0.1°) 写入 sas_value 并触发 svm_modules_event(1000),-,已确认
+导出函数,protocol_pdw_data_set,0x000028ec,204,车辆传感器,解析 7 字节 PDW 雷达分级 (后左/中/右、前左/中/右、后距) 写入 svm 属性,-,已确认
+导出函数,protocol_vehicle_status_set,0x000029b8,188,车辆传感器,解析 5 字节车门/后备箱状态写入 veh_status_door_*/trunk 属性,-,已确认
+导出函数,humax_mcp_send,0x00002cdc,336,MCP 帧协议,封包 A5 5A + len(BE16) + 00 12 + cmd + 00 + payload + CRC32(BE32) 直发 /dev/tcc_ipc_micom(ch=1),/dev/tcc_ipc_micom,已确认
+导出函数,humax_mcp_init,0x00002e2c,28,MCP 帧协议,调用 tcc_ipc_init() 并注册内部帧解析回调 0x2a74,/dev/tcc_ipc_ap; /dev/tcc_ipc_micom,已确认
+导出函数,humax_mcp_set_receive_cb,0x00002e48,20,MCP 帧协议,设置上层 MCP 接收回调指针 (写入 .bss+0x200),-,已确认
+导出函数,humax_mcp_send_pend,0x00002e5c,348,MCP 帧协议,同 humax_mcp_send 封包，投递至 pending 队列 (tcc_ipc_send_pending ch=1),/dev/tcc_ipc_micom,已确认
+导出函数,check_camera_status,0x00002fb8,244,相机诊断,检查 4 路相机位掩码 (bit0..3)，无信号 >2s 上报错误(err=1)，恢复上报(err=0),-,已确认
+导出函数,humax_diag_check_svm_cameras,0x000030ac,264,相机诊断,读取 /proc/videodecoder_status (%d|%d)；若内核触发 2 阶段复位则回写 received_reset 并发恢复包,/proc/videodecoder_status,已确认
+导出函数,humax_diag_check_svm_cameras2,0x000031b4,312,相机诊断,直连 /dev/i2c-0 从地址 0x48 (I2C_SLAVE_FORCE=0x706) 读寄存器 0x27 2 字节并校验状态,"/dev/i2c-0 (addr 0x48, reg 0x27)",已确认
+导出函数,desc_create_svm_front_view,0x00003364,616,视图描述符,组装 SVM 前视布局 (frontview/frontleft/frontright/topview/toppas/svm_pdw/warning_text/early_imgview),-,已确认
+导出函数,desc_create_svm_rear_view,0x000035cc,1104,视图描述符,组装 SVM 后视布局 (rearview/rearleft/rearright/svm_rearpas/svm_rctcw/topview 等，含 module_cn7c 分支),-,已确认
+导出函数,desc_create_svm_room_mirror_view,0x00003a1c,140,视图描述符,组装 SVM 电子内后视镜视图 (svm_room_mirror/warning_text/early_imgview),-,已确认
+导出函数,desc_create_svm_bvm_view,0x00003aa8,488,视图描述符,组装 SVM 左右盲区 BVM 视图 (svm_left/right_bvm 与引导线，支持 second_display_height 副屏),-,已确认
+导出函数,desc_create_camera_view,0x00003c90,92,视图描述符,组装基础 cameraview 与 fault_message 叠层 (1280×630 @ y=90),-,已确认
+导出函数,desc_create_rvm_rear_view,0x00003cec,300,视图描述符,组装 RVM 倒车后视布局 (svm_rearpas/rvm_panorama/rvm_viewmode_icon/rvm_pdw/warning_text),-,已确认
+导出函数,desc_create_rvm_bvm_view,0x00003e18,196,视图描述符,组装 RVM 左右 BVM 布局 (rvm_left/right_bvm/warning_text/early_imgview),-,已确认
+导出函数,desc_create_rvm_room_mirror_view,0x00003edc,140,视图描述符,组装 RVM 电子内后视镜布局 (rvm_room_mirror/warning_text/early_imgview),-,已确认
+导出函数,desc_create_svm_color_correction,0x00003f68,48,视图描述符,添加 svm_color_correction 色彩校正模块,-,已确认
+导出函数,desc_create_svm_calibration_init_view,0x00003f98,196,视图描述符,"初始化标定视图 (cal_cam_idx=0, topview/topview_car/calview)",-,已确认
+导出函数,desc_create_svm_calibration_view,0x0000405c,184,视图描述符,按标定模式切换 calview 尺寸与坐标,-,已确认
+导出函数,humax_bram_open,0x00004118,232,Backup RAM,"open(/dev/mem, O_RDWR|O_SYNC) + mmap64 按页对齐映射 Backup RAM 物理页",/dev/mem,已确认
+导出函数,humax_bram_check_recovery_mode,0x00004200,92,Backup RAM,读取物理地址 0xC003FC50 单字节；若 ==1 则置 boot_animation=0 关闭开机动画,/dev/mem (0xC003FC50),已确认
+导出函数,DevBackupRamGetCheckSum,0x0000425c,56,Backup RAM,累加前 len 字节并 +1 返回校验和 (sum(buf[0..len-1]) + 1),-,已确认
+导出函数,humax_bram_get_app_info,0x00004294,188,Backup RAM,从映射页偏移 0xC18 (物理 0xC003FC18) 拷贝 32 字节并校验前 28 字节校验和,"/dev/mem (0xC003FC18, 32B)",已确认
+导出函数,humax_bram_early_process,0x00004350,1192,Backup RAM,早启恢复流程：将 32 字节 Retention 结构体字段批量同步至 svm 属性与视图模式,-,已确认
+导出函数,humax_bram_close,0x000047f8,32,Backup RAM,munmap 释放 16 页 Backup RAM 映射,-,已确认
+导出函数,svm_protocol_event,0x00004818,872,事件分发,svm_core 回调主入口 (event 0..8)：读 /proc/camera_type、BRAM 早启、MCP 初始化、定时诊断/心跳、上报 ready,/proc/camera_type; /proc/videodecoder_status; /dev/ttyAMA0,已确认
+导出函数,humax_termkey_init,0x00004f7c,168,串口调试按键,将 stdin 置为非规范无回显模式并注册 libevent 回调 0x4b80 调试视图/SAS/OVP,stdin (fd 0),已确认
+导出函数,humax_termkey_deinit,0x00005024,24,串口调试按键,恢复 stdin 原始 termios 属性,stdin (fd 0),已确认
+导出函数,humax_mcp_receive_handler,0x00005040,3968,MCP 消息分发,处理 26 条 MCP 接收命令 (fast-path 0x25 + 跳转表 0x04..0xFB),/dev/mem; /dev/ttyAMA0,已确认
+导出函数,humax_protocol_send_ready,0x00005fc0,68,MCP 发送,发送 SCP=0x03，载荷 'hmx.1.79.611' (12B) 通报 A7S 就绪及版本,/dev/tcc_ipc_micom,已确认
+导出函数,humax_protocol_send_alive,0x00006004,16,MCP 发送,发送 SCP=0x11 空载荷心跳 (每 10 次定时事件触发),/dev/tcc_ipc_micom,已确认
+导出函数,humax_protocol_send_capture_status,0x00006014,76,MCP 发送,发送 SCP=0x51 (1B 状态) 通报截帧完成,/dev/tcc_ipc_micom,已确认
+导出函数,humax_protocol_send_camera_error,0x00006060,80,MCP 发送,"发送 SCP=0x28 (2B: [cam_idx+0xB7, err_flag]) 通报相机信号故障/恢复",/dev/tcc_ipc_micom,已确认
+导出函数,humax_protocol_send_camera_recovery,0x000060b0,80,MCP 发送,发送 SCP=0x64 (1B mask) 通报相机恢复事件,/dev/tcc_ipc_micom,已确认
+导出函数,get_file_crc,0x00006100,140,工具函数,使用 .rodata 0x7ad4 处 CRC-32/MPEG-2 表计算文件校验和,-,已确认
+导出函数,tcc_ipc_event_ap_thread,0x000061cc,148,TCC IPC 传输,libevent (select) 线程监听 /dev/tcc_ipc_ap 可读事件并调用回调 0x618c (ch=0),/dev/tcc_ipc_ap,已确认
+导出函数,tcc_ipc_init,0x00006260,308,TCC IPC 传输,打开 /dev/tcc_ipc_ap 与 /dev/tcc_ipc_micom 并创建两个收包/队列线程,/dev/tcc_ipc_ap; /dev/tcc_ipc_micom,已确认
+导出函数,tcc_ipc_deinit,0x00006394,36,TCC IPC 传输,关闭两个 IPC 设备文件描述符,/dev/tcc_ipc_ap; /dev/tcc_ipc_micom,已确认
+导出函数,tcc_ipc_send,0x000063b8,404,TCC IPC 传输,按通道号 ch=0(ap)/1(micom) 调用 write() 发送原始字节流,/dev/tcc_ipc_ap; /dev/tcc_ipc_micom,已确认
+导出函数,tcc_ipc_event_micom_thread,0x0000660c,232,TCC IPC 传输,"libevent (select) 线程监听 /dev/tcc_ipc_micom (0x61ac, ch=1) 并每秒冲刷 pending 队列 (0x654c)",/dev/tcc_ipc_micom,已确认
+导出函数,tcc_ipc_read,0x000066f4,204,TCC IPC 传输,按通道号 ch=0(ap)/1(micom) 调用 read() 读取字节,/dev/tcc_ipc_ap; /dev/tcc_ipc_micom,已确认
+导出函数,tcc_ipc_set_cb,0x000067c0,20,TCC IPC 传输,设置底层 IPC 数据到达回调 (存 0x18b64),-,已确认
+导出函数,tcc_ipc_send_pending,0x000067d4,156,TCC IPC 传输,将 <=256B 消息写入 20 槽 pending_params 环形缓存并激活 micom 线程定时器,/dev/tcc_ipc_micom,已确认
+导出函数,_fini,0x00006870,0,生命周期,共享库反初始化入口,-,已确认
+导出对象,enable_alive,0x000182cc,4,全局状态,"心跳发送使能标志 (4B, 默认非零; cmd 0x10 休眠时清零)",-,已确认
+导出对象,calibration_type,0x000182d8,1,全局状态,"SVM 标定类型 (1B, cmd 0x5A 写入, cmd 0x5B 读取)",-,已确认
+导出对象,elapsed_time,0x00018928,4,全局状态,"计时器累计变量 (4B, .bss)",-,已确认
+导出对象,rvm_mode,0x0001892c,4,全局状态,"RVM 模式标志 (4B: /proc/camera_type==2 时置 1, 否则 0)",-,已确认
+导出对象,app_activation,0x00018b60,4,全局状态,"A53 相机应用激活标志 (4B, cmd 0x05 置 1)",-,已确认
+导出对象,svm_plugin_name,0x00018d64,4,全局状态,插件名称指针 (4B),-,已确认
+导出对象,timer_event,0x00018d68,4,全局状态,定时器事件句柄 (4B),-,已确认
+导出对象,pending_params,0x00018d6c,5280,全局状态,IPC 待发队列缓存 (5280B = 20 槽 × 264B),-,已确认
+MCP消息,RX:locale 语言设置,0x04,0x55f8,MCP(OCF=0x12),"载荷: 1B: 0=cn, 1=ko, 2=en | 动作: svm_property_set_str('locale', ...)",A53/R5 -> A7S (OCF=0x12),已确认
+MCP消息,RX:APP Activation (A53 相机应用激活),0x05,0x5628,MCP(OCF=0x12),载荷: 1B: 1=激活 | 动作: app_activation=1; 若 service_enable!=0 则 svm_foreground=0,A53/R5 -> A7S (OCF=0x12),已确认
+MCP消息,RX:Service Enable (相机服务开关),0x06,0x5710,MCP(OCF=0x12),"载荷: 1B: 0=关, 非0=开 | 动作: service_enable=0/1; 开且 app_activation==0 时 svm_foreground=1",A53/R5 -> A7S (OCF=0x12),已确认
+MCP消息,RX:A53 Boot Done (A53 启动完成),0x0F,0x5778,MCP(OCF=0x12),载荷: 无/忽略 | 动作: a53_ready=1; boot_animation=0,A53/R5 -> A7S (OCF=0x12),已确认
+MCP消息,RX:Camera Suspend Mode (休眠控制),0x10,0x5688,MCP(OCF=0x12),"载荷: 1B: 1=进入休眠, 0=恢复 | 动作: 保存/恢复 enable_recovery 与 enable_diag; 休眠停心跳",A53/R5 -> A7S (OCF=0x12),已确认
+MCP消息,RX:PDW 泊车雷达数据,0x20,0x5704,MCP(OCF=0x12),"载荷: 7B: 后L/C/R, 前L/C/R, 后距离 | 动作: protocol_pdw_data_set()",R5(CAN)->A7S (OCF=0x12),已确认
+MCP消息,RX:相机对比度/亮度设置,0x22,0x57b8,MCP(OCF=0x12),"载荷: 2B: [0]=s8 contrast(×0.1), [1]=s8 brightness(×0.2 线性插值) | 动作: cam_contrast / cam_brightness",A53/R5 -> A7S (OCF=0x12),已确认
+MCP消息,RX:SAS 方向盘转角 (高频快速通道),0x25,0x50c0,MCP(OCF=0x12),载荷: 2B: s16 转角 (×0.1°) | 动作: protocol_sas_data_set() (跳过日志直接更新并触发 event 1000),R5(CAN)->A7S (OCF=0x12),已确认
+MCP消息,RX:AHD 相机状态,0x26,0x58c0,MCP(OCF=0x12),载荷: 1B: 0/非0 | 动作: cam_state=0/1,A53/R5 -> A7S (OCF=0x12),已确认
+MCP消息,RX:显示区域切换 (中控/仪表),0x29,0x5a5c,MCP(OCF=0x12),"载荷: 1B: 0=fb0, 1=fb1 | 动作: active_framebuffer=0/1",A53/R5 -> A7S (OCF=0x12),已确认
+MCP消息,RX:RVM 视图模式切换,0x32,0x5a04,MCP(OCF=0x12),"载荷: 3B: [0]=viewmode(0..6), [1]=pas_type, [2]=black | 动作: protocol_rvm_view_mode_set()",A53/R5 -> A7S (OCF=0x12),已确认
+MCP消息,RX:BVM 盲区引导线开关,0x34,0x5a18,MCP(OCF=0x12),"载荷: 1B: 0=关, 非0=开 | 动作: bvm_guideline_enable=0/1",A53/R5 -> A7S (OCF=0x12),已确认
+MCP消息,RX:AHD 相机供电就绪状态,0x36,0x5944,MCP(OCF=0x12),"载荷: 1B: 0x0A=就绪, 0x0B=未就绪 | 动作: camera_ready=1/0",A53/R5 -> A7S (OCF=0x12),已确认
+MCP消息,RX:SVM 360 视图模式切换,0x3C,0x5b50,MCP(OCF=0x12),载荷: 1B: viewmode 0..12 | 动作: protocol_svm_view_mode_set(),A53/R5 -> A7S (OCF=0x12),已确认
+MCP消息,RX:RCCA 右后交叉预警,0x3F,0x5ab0,MCP(OCF=0x12),"载荷: 1B: 2=报警, 其余=关 | 动作: rcca_r_warning=1/0",R5(CAN)->A7S (OCF=0x12),已确认
+MCP消息,RX:RCCA 左后交叉预警,0x40,0x5af4,MCP(OCF=0x12),"载荷: 1B: 2=报警, 其余=关 | 动作: rcca_l_warning=1/0",R5(CAN)->A7S (OCF=0x12),已确认
+MCP消息,RX:RCCW 右后盲区预警,0x41,0x5900,MCP(OCF=0x12),"载荷: 1B: 2=报警, 其余=关 | 动作: rccw_r_warning=1/0",R5(CAN)->A7S (OCF=0x12),已确认
+MCP消息,RX:RCCW 左后盲区预警,0x42,0x5b5c,MCP(OCF=0x12),"载荷: 1B: 2=报警, 其余=关 | 动作: rccw_l_warning=1/0",R5(CAN)->A7S (OCF=0x12),已确认
+MCP消息,RX:车门/后备箱状态,0x44,0x5aa4,MCP(OCF=0x12),载荷: 5B: 主驾/副驾/左后/右后/后备箱 | 动作: protocol_vehicle_status_set(),R5(CAN)->A7S (OCF=0x12),已确认
+MCP消息,RX:外后视镜折叠状态,0x45,0x5d44,MCP(OCF=0x12),"载荷: 1B: 1=折叠, 其余=展开 | 动作: veh_status_side_mirror=1/0",R5(CAN)->A7S (OCF=0x12),已确认
+MCP消息,RX:辅助线/PDW 显示总控,0x46,0x5990,MCP(OCF=0x12),"载荷: 4B: [0]=top_pas, [1]=rear_pas, [2]=pdw, [3]=bvm_guideline | 动作: 批量设置 4 个使能属性",A53/R5 -> A7S (OCF=0x12),已确认
+MCP消息,RX:触发 SVM 离屏截帧,0x50,0x5d88,MCP(OCF=0x12),载荷: 无 (仅 rvm_mode==0 生效) | 动作: capture_start=1 并回复 SCP=0x51(0),A53/R5 -> A7S (OCF=0x12),已确认
+MCP消息,RX:进入 SVM 标定模式,0x5A,0x5b38,MCP(OCF=0x12),载荷: 1B: calibration_type | 动作: 保存 calibration_type 并调 protocol_svm_init_cal_mode(),A53/R5 -> A7S (OCF=0x12),已确认
+MCP消息,RX:切换 SVM 标定相机索引,0x5B,0x5db8,MCP(OCF=0x12),"载荷: 1B: cal_cam_idx | 动作: protocol_svm_cal_mode_set([0], calibration_type)",A53/R5 -> A7S (OCF=0x12),已确认
+MCP消息,RX:相机固件更新请求,0x60,0x54f0,MCP(OCF=0x12),"载荷: 14B: [0]=0x12,[1]=cam_idx,[2..5]=phys_addr(LE),[6..9]=size(LE),[10..13]=crc(BE) | 动作: 从 /dev/mem 拷贝固件、验 CRC、调 camera_updater 并回 SCP=0x62",A53/R5 -> A7S (OCF=0x12),已确认
+MCP消息,RX:串口日志与输入开关,0xFB,0x5894,MCP(OCF=0x12),"载荷: 1B: 0xF0=开日志+cread, 0xFF=静音+-cread | 动作: log_set_quiet() + stty -F /dev/ttyAMA0 [±]cread",A53/R5 -> A7S (OCF=0x12),已确认
+MCP消息,TX:A7S Core Ready 与版本号,0x03,0x5fc0,MCP(OCF=0x12),载荷: 12B: 'hmx.1.79.611' | 动作: humax_protocol_send_ready() -> /dev/tcc_ipc_micom,A7S -> R5/A53 (OCF=0x12),已确认
+MCP消息,TX:A7S Alive 心跳,0x11,0x6004,MCP(OCF=0x12),载荷: 0B | 动作: humax_protocol_send_alive() -> /dev/tcc_ipc_micom,A7S -> R5 (OCF=0x12),已确认
+MCP消息,TX:相机信号故障/恢复上报,0x28,0x6060,MCP(OCF=0x12),"载荷: 2B: [cam_idx+0xB7, err_flag(1=故障/0=恢复)] | 动作: humax_protocol_send_camera_error() -> /dev/tcc_ipc_micom",A7S -> R5/A53 (OCF=0x12),已确认
+MCP消息,TX:截帧状态回报,0x51,0x6014,MCP(OCF=0x12),载荷: 1B: status | 动作: humax_protocol_send_capture_status() -> /dev/tcc_ipc_micom,A7S -> R5/A53 (OCF=0x12),已确认
+MCP消息,TX:相机固件升级结果回报,0x62,0x55e4,MCP(OCF=0x12),"载荷: 2B: [cam_idx, 0x13/0x14/0x15] | 动作: humax_mcp_receive_handler(0x60) 末尾回发",A7S -> R5/A53 (OCF=0x12),已确认
+MCP消息,TX:相机恢复事件上报,0x64,0x60b0,MCP(OCF=0x12),载荷: 1B: recovery_mask (或 0xFF) | 动作: humax_protocol_send_camera_recovery() -> /dev/tcc_ipc_micom,A7S -> R5/A53 (OCF=0x12),已确认
